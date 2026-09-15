@@ -1,4 +1,3 @@
-import React, { useMemo } from 'react';
 import { Head, router, useForm } from '@inertiajs/react';
 import {
     FileText,
@@ -11,7 +10,8 @@ import {
     Plus,
     Loader2,
 } from 'lucide-react';
-import { Document } from '@/types/my-type/document';
+import React, { useMemo } from 'react';
+import type { Document } from '@/types/my-type/document';
 
 interface Props {
     documents: Document[];
@@ -49,8 +49,13 @@ export default function DocumentManager({
         return documents.reduce(
             (acc, doc) => {
                 const key = doc.id;
-                if (!acc[key]) acc[key] = [];
+
+                if (!acc[key]) {
+acc[key] = [];
+}
+
                 acc[key].push(doc);
+
                 return acc;
             },
             {} as Record<string, Document[]>,

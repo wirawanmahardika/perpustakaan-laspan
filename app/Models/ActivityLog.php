@@ -14,8 +14,8 @@ class ActivityLog extends Model
         'tipe',
         'deskripsi',
         'pihak_terlibat',
-        "testimoni",
-        'artikel'
+        'testimoni',
+        'artikel',
     ];
 
     protected $casts = [

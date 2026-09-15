@@ -21,9 +21,9 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard, kegiatan, profileEdit, users } from '@/routes/admin';
-import type { NavItem } from '@/types';
 import { index } from '@/routes/documents';
 import { index as StatsIndex } from '@/routes/stats/index';
+import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {

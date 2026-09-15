@@ -1,18 +1,4 @@
-import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
-import {
-    Users,
-    Activity,
-    Layers,
-    ExternalLink,
-    FileText,
-    X,
-    ArrowRight,
-    BookOpen,
-    Library,
-    TrendingUp,
-} from 'lucide-react';
-import { motion, AnimatePresence, Variants } from 'framer-motion';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -25,16 +11,31 @@ import {
     Legend,
     ArcElement,
 } from 'chart.js';
+import type { Variants } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+    Users,
+    Activity,
+    Layers,
+    ExternalLink,
+    FileText,
+    X,
+    ArrowRight,
+    BookOpen,
+    Library,
+    TrendingUp,
+} from 'lucide-react';
+import React, { useState } from 'react';
 import { Doughnut } from 'react-chartjs-2';
-import { StatBox } from '@/components/my-components/stat-box';
 import { LegendItem } from '@/components/my-components/legend-item';
-import { User } from '@/types';
-import { ProfilPerpus } from '@/types/my-type/profil-perpus';
-import { Stat } from '@/types/my-type/stat';
-import { Document } from '@/types/my-type/document';
-import { Kegiatan } from '@/types/my-type/kegiatan';
-import { formatHumanDate } from '@/lib/utils';
+import { StatBox } from '@/components/my-components/stat-box';
 import { PublicNavbar } from '@/components/public-navbar';
+import { formatHumanDate } from '@/lib/utils';
+import type { User } from '@/types';
+import type { Document } from '@/types/my-type/document';
+import type { Kegiatan } from '@/types/my-type/kegiatan';
+import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { Stat } from '@/types/my-type/stat';
 
 interface Props {
     profile: ProfilPerpus;

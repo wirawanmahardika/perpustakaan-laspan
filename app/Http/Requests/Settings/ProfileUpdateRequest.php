@@ -24,7 +24,7 @@ class ProfileUpdateRequest extends FormRequest
         $rules['avatar'] = [
             'nullable',             // Boleh kosong jika user hanya ingin ubah nama/email
             File::image()           // Harus berupa file gambar (jpg, jpeg, png, webp, dll)
-                ->max(2048)         // Ukuran maksimal 2048 Kilobytes (2 Megabytes)
+                ->max(2048),         // Ukuran maksimal 2048 Kilobytes (2 Megabytes)
         ];
 
         return $rules;

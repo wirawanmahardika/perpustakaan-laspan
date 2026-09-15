@@ -4,7 +4,6 @@ import {
     FileText,
     BookOpen,
     ArrowUpRight,
-    ListChecks,
     ChevronRight,
     AlertTriangle,
     Users,

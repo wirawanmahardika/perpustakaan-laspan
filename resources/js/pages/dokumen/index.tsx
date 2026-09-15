@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { Head, useForm, router } from '@inertiajs/react';
 import { FileText, Trash } from 'lucide-react';
-import { Document } from '@/types/my-type/document';
+import { useState } from 'react';
+import type { Document } from '@/types/my-type/document';
 
 export default function DocumentIndex({
     documents,
@@ -20,7 +20,7 @@ export default function DocumentIndex({
         'dampak',
     ];
 
-    const { data, setData, post, processing, reset, errors } = useForm({
+    const { data, setData, post, processing, reset } = useForm({
         file: null as File | null,
         kategori: 'penyelenggaraan',
         keterangan: '',

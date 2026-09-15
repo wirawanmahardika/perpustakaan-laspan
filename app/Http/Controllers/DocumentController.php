@@ -12,7 +12,7 @@ class DocumentController extends Controller
     public function index()
     {
         return Inertia::render('dokumen/index', [
-            'documents' => Document::orderBy('created_at', 'desc')->get()
+            'documents' => Document::orderBy('created_at', 'desc')->get(),
         ]);
     }
 
@@ -25,7 +25,7 @@ class DocumentController extends Controller
         ]);
 
         if ($request->hasFile('file')) {
-            $path = $request->file('file')->storePublicly('documents/' . $request->kategori);
+            $path = $request->file('file')->storePublicly('documents/'.$request->kategori);
 
             Document::create([
                 'file_path' => $path,

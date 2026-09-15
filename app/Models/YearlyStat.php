@@ -19,7 +19,7 @@ class YearlyStat extends Model
         'koleksi_fiksi',
         'koleksi_nonfiksi',
         'koleksi_digital',
-        'analisis_minat_baca'
+        'analisis_minat_baca',
     ];
 
     // Mengurutkan secara otomatis berdasarkan tahun terbaru

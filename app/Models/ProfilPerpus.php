@@ -36,7 +36,7 @@ class ProfilPerpus extends Model
 
     /**
      * Casting atribut ke tipe data asli.
-     * media_sosial dicast ke array agar bisa menampung struktur JSON 
+     * media_sosial dicast ke array agar bisa menampung struktur JSON
      * seperti ['facebook' => '...', 'instagram' => '...']
      */
     protected $casts = [
@@ -63,9 +63,9 @@ class ProfilPerpus extends Model
                     'facebook' => '',
                     'instagram' => '',
                     'twitter' => '',
-                    'website' => ''
+                    'website' => '',
                 ],
-                'mata_pencaharian_utama' => []
+                'mata_pencaharian_utama' => [],
             ]
         );
     }

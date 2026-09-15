@@ -60,8 +60,10 @@ export default function SertifikatCreate({ user }: { user: User }) {
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (data.sertifikat_baru.length === 0) {
             alert('Tambahkan minimal satu baris sertifikat sebelum menyimpan.');
+
             return;
         }
 

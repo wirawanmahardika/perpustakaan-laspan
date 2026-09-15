@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
 import { Head } from '@inertiajs/react';
-import { PublicNavbar } from '@/components/public-navbar';
-import { motion, Variants, AnimatePresence } from 'framer-motion';
+import type { Variants} from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     FileText,
     Search,
@@ -18,7 +17,9 @@ import {
     Lightbulb,
     TrendingUp,
 } from 'lucide-react';
-import { Document } from '@/types/my-type/document';
+import React, { useState } from 'react';
+import { PublicNavbar } from '@/components/public-navbar';
+import type { Document } from '@/types/my-type/document';
 
 export interface ProfilPerpus {
     id: number;
@@ -90,6 +91,7 @@ export default function Documents({ profile, documents = [] }: DocumentsProps) {
         const matchesSearch = doc.keterangan
             .toLowerCase()
             .includes(searchQuery.toLowerCase());
+
         // ||
         // (doc.label_bukti &&
         //     doc.label_bukti

@@ -16,12 +16,12 @@ class AuthMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->path() == "register") {
-            return redirect("/login");
+        if ($request->path() == 'register') {
+            return redirect('/login');
         }
 
-        if (Auth::check() && $request->path() == "login") {
-            return redirect("/dashboard");
+        if (Auth::check() && $request->path() == 'login') {
+            return redirect('/dashboard');
         }
 
         return $next($request);

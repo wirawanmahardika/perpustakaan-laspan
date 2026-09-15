@@ -1,7 +1,6 @@
-import React from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import { PublicNavbar } from '@/components/public-navbar';
-import { motion, Variants, AnimatePresence } from 'framer-motion';
+import type { Variants} from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     Search,
     Calendar,
@@ -10,9 +9,11 @@ import {
     FolderOpen,
     SlidersHorizontal,
 } from 'lucide-react';
+import React from 'react';
+import { PublicNavbar } from '@/components/public-navbar';
 import { formatHumanDate } from '@/lib/utils';
-import { Kegiatan } from '@/types/my-type/kegiatan';
-import { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { Kegiatan } from '@/types/my-type/kegiatan';
+import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
 
 interface PaginationLink {
     url: string | null;

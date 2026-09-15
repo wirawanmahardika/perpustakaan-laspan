@@ -1,4 +1,6 @@
 import { Head, router, useForm } from '@inertiajs/react';
+import * as Dialog from '@radix-ui/react-dialog';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import {
     Users,
     ShieldCheck,
@@ -13,10 +15,8 @@ import {
     Save,
     Edit3,
 } from 'lucide-react';
-import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import * as Dialog from '@radix-ui/react-dialog';
-import { User } from '@/types';
 import { useState } from 'react';
+import type { User } from '@/types';
 
 export default function UserIndex({ users }: { users: User[] }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -52,6 +52,7 @@ export default function UserIndex({ users }: { users: User[] }) {
 
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (editingUser) {
             put(`/users/${editingUser.id}`, {
                 onSuccess: () => {

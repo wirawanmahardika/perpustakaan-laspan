@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
-import { PublicNavbar } from '@/components/public-navbar';
-import { motion, Variants } from 'framer-motion';
+import type { Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
     Phone,
     MapPin,
@@ -13,7 +12,9 @@ import {
     Share2,
     HelpCircle,
 } from 'lucide-react';
-import { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import React, { useState } from 'react';
+import { PublicNavbar } from '@/components/public-navbar';
+import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
 
 interface ContactProps {
     profile: ProfilPerpus | null;
@@ -63,7 +64,7 @@ const Contact: React.FC<ContactProps> = ({ profile }) => {
     // Logika Pemrosesan Objek JSON Media Sosial menjadi Array lokal yang valid dan bersih
     const validMediaSosial = profile?.media_sosial
         ? Object.entries(profile.media_sosial)
-              .filter(([_, url]) => url && url.trim() !== '') // Menyaring field yang kosong atau null
+              .filter(([, url]) => url && url.trim() !== '') // Menyaring field yang kosong atau null
               .map(([platform, url]) => ({ platform, url: url as string }))
         : [];
 

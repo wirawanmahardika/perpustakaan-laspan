@@ -14,6 +14,7 @@ class Document extends Model
     public function getFileUrlAttribute()
     {
         $data = Storage::url($this->file_path);
+
         return $data;
     }
 }

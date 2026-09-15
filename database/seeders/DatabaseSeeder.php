@@ -18,22 +18,22 @@ class DatabaseSeeder extends Seeder
     {
         // 1. DATA USERS
         User::create([
-            "name" => "Wirawan",
-            "email" => "wirawanmahardika10@gmail.com",
-            "password" => Hash::make("wirawan123"),
-            "jabatan" => "Kepala Perpustakaan",
-            "pendidikan_terakhir" => "S1 Perpustakaan",
-            "role" => "admin",
-            "kreativitas_karya" => "Penulis artikel literasi desa di media massa.",
+            'name' => 'Wirawan',
+            'email' => 'wirawanmahardika10@gmail.com',
+            'password' => Hash::make('wirawan123'),
+            'jabatan' => 'Kepala Perpustakaan',
+            'pendidikan_terakhir' => 'S1 Perpustakaan',
+            'role' => 'admin',
+            'kreativitas_karya' => 'Penulis artikel literasi desa di media massa.',
         ]);
 
         User::create([
-            "name" => "Petugas Perpus",
-            "email" => "petugas@desa.id",
-            "password" => Hash::make("petugas123"),
-            "jabatan" => "Staf Layanan",
-            "pendidikan_terakhir" => "SMA",
-            "role" => "petugas",
+            'name' => 'Petugas Perpus',
+            'email' => 'petugas@desa.id',
+            'password' => Hash::make('petugas123'),
+            'jabatan' => 'Staf Layanan',
+            'pendidikan_terakhir' => 'SMA',
+            'role' => 'petugas',
         ]);
 
         // 2. PROFIL PERPUSTAKAAN
@@ -52,9 +52,9 @@ class DatabaseSeeder extends Seeder
             'media_sosial' => [
                 'instagram' => 'https://instagram.com/perpusdesa',
                 'facebook' => 'https://facebook.com/perpusdesa',
-                'website' => 'https://perpus.sukamaju.desa.id'
+                'website' => 'https://perpus.sukamaju.desa.id',
             ],
-            'mata_pencaharian_utama' => ['Pertanian', 'Dagang']
+            'mata_pencaharian_utama' => ['Pertanian', 'Dagang'],
         ]);
 
         // 3. STATISTIK TAHUNAN (3 Tahun Terakhir)
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
                 'koleksi_fiksi' => 600 + ($index * 100),
                 'koleksi_nonfiksi' => 500 + ($index * 100),
                 'koleksi_digital' => 100 + ($index * 50),
-                'analisis_minat_baca' => 'Peningkatan kunjungan sebesar ' . (15 + ($index * 5)) . '% didorong oleh program pojok baca digital dan variasi koleksi fiksi terbaru.'
+                'analisis_minat_baca' => 'Peningkatan kunjungan sebesar '.(15 + ($index * 5)).'% didorong oleh program pojok baca digital dan variasi koleksi fiksi terbaru.',
             ]);
         }
 
@@ -83,14 +83,14 @@ class DatabaseSeeder extends Seeder
                 'tipe' => 'promosi',
                 'deskripsi' => 'Pengenalan perpustakaan kepada anak usia dini melalui metode bercerita (Read Aloud).',
                 'pihak_terlibat' => 'SDN 01 Sukamaju, PAUD Kasih Ibu',
-                'testimoni' => 'Anak-anak sangat antusias mengikuti sesi bercerita.'
+                'testimoni' => 'Anak-anak sangat antusias mengikuti sesi bercerita.',
             ],
             [
                 'nama_kegiatan' => 'Pemasangan Banner & Poster Literasi Desa',
                 'tanggal' => '2025-02-10',
                 'tipe' => 'promosi',
                 'deskripsi' => 'Promosi layanan perpustakaan di area strategis kantor desa dan pasar desa.',
-                'pihak_terlibat' => 'Perangkat Desa'
+                'pihak_terlibat' => 'Perangkat Desa',
             ],
             // Kerjasama (Dimensi 5)
             [
@@ -99,14 +99,14 @@ class DatabaseSeeder extends Seeder
                 'tipe' => 'kerjasama',
                 'deskripsi' => 'Kesepakatan bersama dalam pemanfaatan koleksi perpustakaan desa untuk siswa sekolah.',
                 'pihak_terlibat' => 'SMPN 2 Cibeunying',
-                'testimoni' => 'Memudahkan siswa mencari referensi tugas sekolah.'
+                'testimoni' => 'Memudahkan siswa mencari referensi tugas sekolah.',
             ],
             [
                 'nama_kegiatan' => 'Kerjasama Layanan Perpustakaan Keliling',
                 'tanggal' => '2025-03-05',
                 'tipe' => 'kerjasama',
                 'deskripsi' => 'Sinergi dengan Dinas Arpus Daerah untuk jadwal kunjungan mobil pusling bulanan.',
-                'pihak_terlibat' => 'Dinas Arsip & Perpustakaan Daerah'
+                'pihak_terlibat' => 'Dinas Arsip & Perpustakaan Daerah',
             ],
             // Pemberdayaan (Dimensi 8)
             [
@@ -115,14 +115,14 @@ class DatabaseSeeder extends Seeder
                 'tipe' => 'pemberdayaan',
                 'deskripsi' => 'Bimtek literasi terapan: Membaca panduan pengemasan produk untuk UMKM lokal.',
                 'pihak_terlibat' => 'Kelompok Wanita Tani (KWT)',
-                'testimoni' => 'Sangat membantu ibu-ibu dalam meningkatkan nilai jual produk.'
+                'testimoni' => 'Sangat membantu ibu-ibu dalam meningkatkan nilai jual produk.',
             ],
             [
                 'nama_kegiatan' => 'Kelas Literasi Digital & Internet Sehat',
                 'tanggal' => '2025-04-02',
                 'tipe' => 'pemberdayaan',
                 'deskripsi' => 'Pelatihan dasar komputer dan penggunaan internet untuk mencari informasi pertanian.',
-                'pihak_terlibat' => 'Pemuda Karang Taruna'
+                'pihak_terlibat' => 'Pemuda Karang Taruna',
             ],
             // Layanan Khusus (Dimensi 5)
             [
@@ -130,14 +130,14 @@ class DatabaseSeeder extends Seeder
                 'tanggal' => '2025-04-18',
                 'tipe' => 'layanan_khusus',
                 'deskripsi' => 'Pengantaran buku ke rumah-rumah warga lansia yang kesulitan datang ke perpustakaan.',
-                'pihak_terlibat' => 'Kader Posyandu Lansia'
+                'pihak_terlibat' => 'Kader Posyandu Lansia',
             ],
             [
                 'nama_kegiatan' => 'Pojok Baca Disabilitas',
                 'tanggal' => '2025-05-01',
                 'tipe' => 'layanan_khusus',
                 'deskripsi' => 'Penyediaan ruang dan koleksi khusus untuk warga berkebutuhan khusus.',
-                'pihak_terlibat' => 'Komunitas Peduli Inklusi'
+                'pihak_terlibat' => 'Komunitas Peduli Inklusi',
             ],
             // Penghargaan (Dimensi 7)
             [
@@ -146,7 +146,7 @@ class DatabaseSeeder extends Seeder
                 'tipe' => 'penghargaan',
                 'deskripsi' => 'Menerima penghargaan juara 1 lomba perpustakaan desa atas inovasi layanan digital.',
                 'pihak_terlibat' => 'Bupati/Pemerintah Kabupaten',
-                'testimoni' => 'Bukti nyata kerja keras seluruh pengelola perpustakaan.'
+                'testimoni' => 'Bukti nyata kerja keras seluruh pengelola perpustakaan.',
             ],
         ];
 

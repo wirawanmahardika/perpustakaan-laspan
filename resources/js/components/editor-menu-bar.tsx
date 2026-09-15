@@ -1,5 +1,6 @@
 import type { Editor } from '@tiptap/core';
-import { EditorStateSnapshot, useEditorState } from '@tiptap/react';
+import type { EditorStateSnapshot } from '@tiptap/react';
+import { useEditorState } from '@tiptap/react';
 import {
     Bold,
     Italic,
@@ -49,9 +50,7 @@ const MenuButton = ({
 
 const Separator = () => <div className="mx-1 h-6 w-px bg-gray-200" />;
 
-export const MenuBar = ({ editor }: { editor: Editor | null }) => {
-    if (!editor) return null;
-
+export const MenuBar = ({ editor }: { editor: Editor }) => {
     const editorState = useEditorState<ReturnType<typeof menuBarStateSelector>>(
         {
             editor,
@@ -200,9 +199,14 @@ export const MenuBar = ({ editor }: { editor: Editor | null }) => {
                         return new Promise<string>((resolve, reject) => {
                             inputFile.onchange = (e: any) => {
                                 const file = e.target.files[0];
-                                if (!file) return reject('No file selected');
+
+                                if (!file) {
+                                    return reject('No file selected');
+                                }
+
                                 if (!file || !file.type.startsWith('image/')) {
                                     alert('Mohon pilih file gambar saja!');
+
                                     return;
                                 }
 

@@ -6,7 +6,6 @@ import {
     BookOpen,
     Save,
     FileText,
-    Smartphone,
 } from 'lucide-react';
 
 export default function StatsIndex({ stats }: { stats: any[] }) {

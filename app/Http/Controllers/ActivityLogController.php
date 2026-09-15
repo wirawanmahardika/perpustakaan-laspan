@@ -11,36 +11,39 @@ class ActivityLogController extends Controller
     public function index()
     {
         $kegiatan = ActivityLog::orderBy('tanggal', 'desc')->get();
+
         return inertia('kegiatan/index', [
-            'kegiatan' => $kegiatan
+            'kegiatan' => $kegiatan,
         ]);
     }
 
     public function readArtikel(int $id)
     {
-        $activity = ActivityLog::where("id", "=", $id, null)->first();
+        $activity = ActivityLog::where('id', '=', $id, null)->first();
+
         return inertia('kegiatan/read-artikel', [
-            'activity' => $activity
+            'activity' => $activity,
         ]);
     }
 
     public function artikelEditor(int $id)
     {
         return inertia('kegiatan/artikel', [
-            'kegiatan' => ActivityLog::find($id, "*")
+            'kegiatan' => ActivityLog::find($id, '*'),
         ]);
     }
 
     public function artikelUpdate(Request $request, int $id)
     {
         $request->validate([
-            "artikel" => "required|string|min:10",
+            'artikel' => 'required|string|min:10',
         ], [
-            "artikel.required" => "Konten artikel tidak boleh kosong.",
-            "artikel.min" => "Isi artikel terlalu pendek untuk standar akreditasi."
+            'artikel.required' => 'Konten artikel tidak boleh kosong.',
+            'artikel.min' => 'Isi artikel terlalu pendek untuk standar akreditasi.',
         ]);
 
-        ActivityLog::where("id", "=", $id, null)->update(['artikel' => $request->artikel]);
+        ActivityLog::where('id', '=', $id, null)->update(['artikel' => $request->artikel]);
+
         return redirect()->back()->with('message', 'Artikel berhasil diperbarui secara permanen.');
     }
 
@@ -50,12 +53,12 @@ class ActivityLogController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama_kegiatan'  => 'required|string|max:255',
-            'tanggal'        => 'required|date',
-            'tipe'           => 'required|in:promosi,kerjasama,pemberdayaan,layanan_khusus,penghargaan',
-            'deskripsi'      => 'required|string',
+            'nama_kegiatan' => 'required|string|max:255',
+            'tanggal' => 'required|date',
+            'tipe' => 'required|in:promosi,kerjasama,pemberdayaan,layanan_khusus,penghargaan',
+            'deskripsi' => 'required|string',
             'pihak_terlibat' => 'nullable|string|max:255',
-            'testimoni' => 'nullable|string'
+            'testimoni' => 'nullable|string',
         ]);
 
         ActivityLog::create($validated);
@@ -69,13 +72,13 @@ class ActivityLogController extends Controller
     public function update(Request $request, $id)
     {
         $validated = $request->validate([
-            'nama_kegiatan'  => 'required|string|max:255',
-            'tanggal'        => 'required|date',
-            'tipe'           => 'required|in:promosi,kerjasama,pemberdayaan,layanan_khusus,penghargaan',
-            'deskripsi'      => 'required|string',
+            'nama_kegiatan' => 'required|string|max:255',
+            'tanggal' => 'required|date',
+            'tipe' => 'required|in:promosi,kerjasama,pemberdayaan,layanan_khusus,penghargaan',
+            'deskripsi' => 'required|string',
             'pihak_terlibat' => 'nullable|string|max:255',
             'testimoni' => 'nullable|string',
-            "artikel" => 'nullable|string'
+            'artikel' => 'nullable|string',
         ]);
 
         $kegiatan = ActivityLog::findOrFail($id);

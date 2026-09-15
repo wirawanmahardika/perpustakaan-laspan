@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\Document;
-use App\Models\YearlyStat;
 use App\Models\ProfilPerpus;
+use App\Models\YearlyStat;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -18,27 +18,27 @@ class DashboardController extends Controller
             ->groupBy('kategori')
             ->pluck('total', 'kategori');
 
-        $profile = ProfilPerpus::first("*");
+        $profile = ProfilPerpus::first('*');
         $isProfileComplete = $profile && $profile->nama_perpustakaan && $profile->npp;
 
         return Inertia::render('dashboard', [
             'stats' => [
-                'total_kegiatan'  => ActivityLog::count("*"),
-                'total_dokumen'   => Document::count("*"),
-                'total_koleksi'   => $latestStat->jumlah_koleksi ?? 0,
+                'total_kegiatan' => ActivityLog::count('*'),
+                'total_dokumen' => Document::count('*'),
+                'total_koleksi' => $latestStat->jumlah_koleksi ?? 0,
                 'total_pengunjung' => $latestStat->jumlah_pengunjung ?? 0,
-                'total_anggota'   => $latestStat->jumlah_anggota ?? 0,
+                'total_anggota' => $latestStat->jumlah_anggota ?? 0,
                 'koleksi_digital' => $latestStat->koleksi_digital ?? 0,
                 'doc_by_category' => [
-                    'koleksi'         => $docStats['koleksi'] ?? 0,
-                    'sarpras'         => $docStats['sarpras'] ?? 0,
-                    'layanan'         => $docStats['layanan'] ?? 0,
-                    'tenaga'          => $docStats['tenaga'] ?? 0,
+                    'koleksi' => $docStats['koleksi'] ?? 0,
+                    'sarpras' => $docStats['sarpras'] ?? 0,
+                    'layanan' => $docStats['layanan'] ?? 0,
+                    'tenaga' => $docStats['tenaga'] ?? 0,
                     'penyelenggaraan' => $docStats['penyelenggaraan'] ?? 0,
-                    'pengelolaan'     => $docStats['pengelolaan'] ?? 0,
-                    'inovasi'         => $docStats['inovasi'] ?? 0,
-                    'dampak'          => $docStats['dampak'] ?? 0,
-                ]
+                    'pengelolaan' => $docStats['pengelolaan'] ?? 0,
+                    'inovasi' => $docStats['inovasi'] ?? 0,
+                    'dampak' => $docStats['dampak'] ?? 0,
+                ],
             ],
 
             'activities' => ActivityLog::orderBy('tanggal', 'desc')
@@ -52,7 +52,7 @@ class DashboardController extends Controller
                         'tipe' => strtoupper($activity->tipe),
                     ];
                 }),
-            'profile_status' => (bool)$isProfileComplete,
+            'profile_status' => (bool) $isProfileComplete,
         ]);
     }
 }

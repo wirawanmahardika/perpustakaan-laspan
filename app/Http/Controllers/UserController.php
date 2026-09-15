@@ -13,7 +13,7 @@ class UserController extends Controller
     public function index()
     {
         return inertia('users/index', [
-            'users' => User::with("sertifikats")->orderBy('role', 'asc')->get()
+            'users' => User::with('sertifikats')->orderBy('role', 'asc')->get(),
         ]);
     }
 
@@ -21,7 +21,7 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
+            'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
             'password' => ['required', Rules\Password::defaults()],
             'jabatan' => 'nullable|string|max:255',
             'pendidikan_terakhir' => 'nullable|string|max:255',
@@ -44,13 +44,14 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:users,email,' . $user->id,
+            'email' => 'required|string|lowercase|email|max:255|unique:users,email,'.$user->id,
             'jabatan' => 'nullable|string|max:255',
             'pendidikan_terakhir' => 'nullable|string|max:255',
             'role' => 'required|in:admin,petugas',
         ]);
 
         $user->update($validated);
+
         return Redirect::back()->with('message', 'Data petugas berhasil diperbarui.');
     }
 
@@ -59,14 +60,15 @@ class UserController extends Controller
      */
     public function destroy(Request $request, User $user)
     {
-        if ($user->role === "admin") {
+        if ($user->role === 'admin') {
             return Redirect::back()->with('error', 'Anda tidak dapat menghapus akun admin');
         }
 
-        if ($request->user()->role === "petugas") {
+        if ($request->user()->role === 'petugas') {
             return Redirect::back()->with('error', 'Anda tidak memiliki otoritas');
         }
         $user->delete(null);
+
         return Redirect::back()->with('message', 'Petugas berhasil dihapus.');
     }
 }

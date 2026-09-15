@@ -12,18 +12,24 @@ export function toUrl(url: NonNullable<InertiaLinkProps['href']>): string {
 }
 
 export const formatHumanDate = (dateString: string): string => {
-    if (!dateString) return '-';
+    if (!dateString) {
+        return '-';
+    }
+
     try {
         const date = new Date(dateString);
+
         // Validasi jika string bukan format tanggal yang valid
-        if (isNaN(date.getTime())) return dateString;
+        if (isNaN(date.getTime())) {
+            return dateString;
+        }
 
         return new Intl.DateTimeFormat('id-ID', {
             day: 'numeric',
             month: 'long',
             year: 'numeric',
         }).format(date);
-    } catch (error) {
+    } catch {
         return dateString;
     }
 };

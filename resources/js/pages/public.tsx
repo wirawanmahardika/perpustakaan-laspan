@@ -1,15 +1,7 @@
-import React from 'react';
 import { Head, Link, router } from '@inertiajs/react';
-import {
-    ArrowLeft,
-    Search,
-    Calendar,
-    MapPin,
-    ChevronRight,
-    ChevronLeft,
-    Filter,
-} from 'lucide-react';
 import { motion } from 'framer-motion';
+import { ArrowLeft, Search, Calendar, ChevronRight } from 'lucide-react';
+import React from 'react';
 
 interface Props {
     activities: {

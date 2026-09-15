@@ -36,7 +36,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-
         Schema::create('yearly_stats', function (Blueprint $table) {
             $table->id();
             $table->year('tahun');
@@ -53,7 +52,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
             $table->string('file_path');
@@ -66,11 +64,10 @@ return new class extends Migration
                 'penyelenggaraan',
                 'pengelolaan',
                 'inovasi',
-                'dampak'
+                'dampak',
             ]);
             $table->timestamps();
         });
-
 
         Schema::create('activity_logs', function (Blueprint $table) {
             $table->id();
@@ -81,7 +78,7 @@ return new class extends Migration
                 'kerjasama',
                 'pemberdayaan',
                 'layanan_khusus',
-                "penghargaan"
+                'penghargaan',
             ]);
             $table->text('deskripsi');
             $table->text('testimoni')->nullable();

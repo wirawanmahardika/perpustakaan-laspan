@@ -1,6 +1,5 @@
 import { Head, useForm } from '@inertiajs/react';
 import * as Label from '@radix-ui/react-label';
-import { useState } from 'react';
 import {
     Save,
     Building2,
@@ -16,13 +15,13 @@ import {
     User,
     Maximize,
     Users,
-    Globe,
     Instagram,
     Facebook,
     Twitter,
     Link as LinkIcon,
 } from 'lucide-react';
-import { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import { useState } from 'react';
+import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
 
 export default function EditProfile({ profile }: { profile: ProfilPerpus }) {
     const [message, setMessage] = useState<{

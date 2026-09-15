@@ -1,25 +1,24 @@
-import { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import * as Label from '@radix-ui/react-label';
+
+// Tiptap Imports
+import Image from '@tiptap/extension-image';
+import { useEditor, EditorContent } from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
 import {
     FileText,
     Save,
     ArrowLeft,
     CheckCircle,
     AlertCircle,
-    Clock,
     Calendar,
     CheckCircle2,
     Loader2,
 } from 'lucide-react';
-import * as Label from '@radix-ui/react-label';
-
-// Tiptap Imports
-import { useEditor, EditorContent } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Image from '@tiptap/extension-image';
+import { useState } from 'react';
 import { MenuBar } from '@/components/editor-menu-bar';
-import { Kegiatan } from '@/types/my-type/kegiatan';
 import { formatHumanDate } from '@/lib/utils';
+import type { Kegiatan } from '@/types/my-type/kegiatan';
 
 interface ArtikelEditorProps {
     kegiatan: Kegiatan;
@@ -52,9 +51,11 @@ export default function ArtikelEditor({ kegiatan }: ArtikelEditorProps) {
             handleKeyDown: (view, event) => {
                 const { ctrlKey, metaKey, key } = event;
                 const preventedKey = ['k', 'p', 's', 'b', 'i'];
+
                 if ((ctrlKey || metaKey) && preventedKey.includes(key)) {
                     event.stopPropagation();
                 }
+
                 return false;
             },
         },

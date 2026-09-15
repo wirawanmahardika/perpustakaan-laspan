@@ -17,6 +17,7 @@ class SertifikatUser extends Model
      * @var string
      */
     protected $table = 'sertifikat_users';
+
     protected $appends = ['file_url'];
 
     /**
@@ -35,14 +36,11 @@ class SertifikatUser extends Model
     /**
      * Mendapatkan data user/petugas pemilik sertifikat ini.
      * (Relasi Many-to-One / Inverse HasMany)
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
-
 
     /**
      * Accessor untuk menghasilkan URL S3 secara dinamis saat data dipanggil

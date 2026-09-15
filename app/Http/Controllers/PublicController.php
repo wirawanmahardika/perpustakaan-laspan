@@ -15,7 +15,7 @@ class PublicController extends Controller
     public function index()
     {
         return Inertia::render('welcome', [
-            'profile' => ProfilPerpus::first("*"),
+            'profile' => ProfilPerpus::first('*'),
             'activities' => ActivityLog::orderBy('tanggal', 'desc')->take(4)->get(),
             'latest_stats' => YearlyStat::orderBy('tahun', 'desc')->first(),
             'documents' => Document::orderBy('created_at', 'desc')->take(8)->get(),
@@ -23,34 +23,35 @@ class PublicController extends Controller
         ]);
     }
 
-
     public function about()
     {
-        $profile = ProfilPerpus::first("*");
+        $profile = ProfilPerpus::first('*');
         $officers = User::orderBy('id', 'asc')->get();
+
         return Inertia::render('tentang', [
             'profile' => $profile,
-            'officers' => $officers
+            'officers' => $officers,
         ]);
     }
 
     public function documents()
     {
-        $profile = ProfilPerpus::first("*");
+        $profile = ProfilPerpus::first('*');
         $documents = Document::orderBy('created_at', 'desc')->get();
+
         return Inertia::render('document', [
             'profile' => $profile,
-            'documents' => $documents
+            'documents' => $documents,
         ]);
     }
 
     public function contact()
     {
         // Mengambil rekaman data profil pertama untuk memuat relasi kontak dan alamat resmi
-        $profile = ProfilPerpus::first("*");
+        $profile = ProfilPerpus::first('*');
 
         return Inertia::render('kontak', [
-            'profile' => $profile
+            'profile' => $profile,
         ]);
     }
 
@@ -76,7 +77,7 @@ class PublicController extends Controller
                 ->orderByRaw('CASE WHEN artikel IS NULL OR artikel = "" THEN 1 ELSE 0 END ASC, tanggal DESC', [])
                 ->paginate(9)
                 ->withQueryString(),
-            'filters' => $request->only(['search', 'type'])
+            'filters' => $request->only(['search', 'type']),
         ]);
     }
 }

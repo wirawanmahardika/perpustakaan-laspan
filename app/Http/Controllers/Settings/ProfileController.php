@@ -9,9 +9,9 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -51,7 +51,7 @@ class ProfileController extends Controller
         $user->save();
         Inertia::flash('toast', [
             'type' => 'success',
-            'message' => "Berhasil mengubah profile."
+            'message' => 'Berhasil mengubah profile.',
         ]);
 
         return to_route('profile.edit');

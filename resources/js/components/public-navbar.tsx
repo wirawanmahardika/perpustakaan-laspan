@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
     Menu,
     X,
-    BookOpen,
     Info,
     Calendar,
     FileText,
@@ -12,7 +11,7 @@ import {
     LogIn,
     LayoutDashboard,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
 
 interface NavItem {
     title: string;
@@ -35,7 +34,10 @@ export const PublicNavbar: React.FC = () => {
     ];
 
     const isActive = (href: string) => {
-        if (href === '/') return url === '/';
+        if (href === '/') {
+            return url === '/';
+        }
+
         return url.startsWith(href);
     };
 
@@ -64,6 +66,7 @@ export const PublicNavbar: React.FC = () => {
                             {navItems.map((item) => {
                                 const Icon = item.icon;
                                 const active = isActive(item.href);
+
                                 return (
                                     <Link
                                         key={item.title}
@@ -143,6 +146,7 @@ export const PublicNavbar: React.FC = () => {
                                 {navItems.map((item) => {
                                     const Icon = item.icon;
                                     const active = isActive(item.href);
+
                                     return (
                                         <Link
                                             key={item.title}

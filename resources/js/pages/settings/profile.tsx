@@ -1,6 +1,6 @@
 import { Form, Head, Link, usePage } from '@inertiajs/react';
-import React, { useState, useEffect } from 'react';
 import { Camera } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -27,6 +27,7 @@ export default function Profile({
 
     const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
+
         if (file) {
             // Membuat URL temporer untuk pratinjau visual sebelum diunggah
             const previewUrl = URL.createObjectURL(file);

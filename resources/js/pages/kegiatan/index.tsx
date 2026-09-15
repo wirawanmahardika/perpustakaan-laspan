@@ -1,21 +1,10 @@
-import { useState } from 'react';
 import { Head, Link, router, useForm } from '@inertiajs/react';
-import {
-    Calendar,
-    Plus,
-    MoreVertical,
-    Trash2,
-    Edit3,
-    X,
-    CheckCircle2,
-    AlertCircle,
-    Loader2,
-    Save,
-} from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Kegiatan } from '@/types/my-type/kegiatan';
+import { Calendar, Plus, MoreVertical, Trash2, Edit3 } from 'lucide-react';
+import { useState } from 'react';
 import { formatHumanDate } from '@/lib/utils';
+import type { Kegiatan } from '@/types/my-type/kegiatan';
 
 export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -65,9 +54,12 @@ export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
                 console.log(err);
             },
         };
-        editingItem
-            ? put(`/kegiatan/${editingItem.id}`, options)
-            : post('/kegiatan', options);
+
+        if (editingItem) {
+put(`/kegiatan/${editingItem.id}`, options);
+} else {
+post('/kegiatan', options);
+}
     };
 
     return (
@@ -183,21 +175,28 @@ export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
                 {/* Mobile Card View */}
                 <div className="grid grid-cols-1 gap-4 md:hidden">
                     {kegiatan.map((item, index) => (
-                        <div key={item.id} className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-sm">
+                        <div
+                            key={item.id}
+                            className="flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 shadow-sm"
+                        >
                             <div className="flex items-start justify-between gap-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-black text-muted-foreground">#{index + 1}</span>
+                                        <span className="text-[10px] font-black text-muted-foreground">
+                                            #{index + 1}
+                                        </span>
                                         <p className="text-sm leading-tight font-bold uppercase">
                                             {item.nama_kegiatan}
                                         </p>
                                     </div>
                                     <div className="flex flex-wrap gap-2">
-                                        <span className={`rounded-full border px-2 py-0.5 text-[8px] font-black uppercase ${
-                                            item.tipe === 'penghargaan'
-                                                ? 'border-amber-500 bg-amber-50 text-amber-600'
-                                                : 'border-primary bg-primary/5 text-primary'
-                                        }`}>
+                                        <span
+                                            className={`rounded-full border px-2 py-0.5 text-[8px] font-black uppercase ${
+                                                item.tipe === 'penghargaan'
+                                                    ? 'border-amber-500 bg-amber-50 text-amber-600'
+                                                    : 'border-primary bg-primary/5 text-primary'
+                                            }`}
+                                        >
                                             {item.tipe.replace('_', ' ')}
                                         </span>
                                         {item.testimoni && (
@@ -209,19 +208,26 @@ export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
                                 </div>
                                 <ActionDropdown
                                     onEdit={() => openEditModal(item)}
-                                    onDelete={() => router.delete(`/kegiatan/${item.id}`)}
+                                    onDelete={() =>
+                                        router.delete(`/kegiatan/${item.id}`)
+                                    }
                                 />
                             </div>
-                            
+
                             <div className="grid grid-cols-1 gap-3 rounded-2xl bg-muted/20 p-4 sm:grid-cols-2">
                                 <div>
-                                    <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">Waktu</p>
+                                    <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">
+                                        Waktu
+                                    </p>
                                     <p className="mt-0.5 flex items-center gap-1 text-[10px] font-bold uppercase">
-                                        <Calendar className="h-3 w-3" /> {formatHumanDate(item.tanggal)}
+                                        <Calendar className="h-3 w-3" />{' '}
+                                        {formatHumanDate(item.tanggal)}
                                     </p>
                                 </div>
                                 <div>
-                                    <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">Pihak Terlibat</p>
+                                    <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">
+                                        Pihak Terlibat
+                                    </p>
                                     <p className="mt-0.5 text-xs text-muted-foreground">
                                         {item.pihak_terlibat || '-'}
                                     </p>
@@ -232,14 +238,16 @@ export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
                                             href={`/kegiatan/${item.id}/artikel`}
                                             className="group flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 py-3 text-[10px] font-black tracking-widest text-emerald-600 uppercase transition-colors hover:bg-emerald-100"
                                         >
-                                            <Edit3 className="h-3 w-3" /> EDIT ARTIKEL
+                                            <Edit3 className="h-3 w-3" /> EDIT
+                                            ARTIKEL
                                         </Link>
                                     ) : (
                                         <Link
                                             href={`/kegiatan/${item.id}/artikel`}
                                             className="group flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 py-3 text-[10px] font-black tracking-widest text-blue-600 uppercase transition-colors hover:bg-blue-100"
                                         >
-                                            <Plus className="h-3 w-3" /> TULIS ARTIKEL
+                                            <Plus className="h-3 w-3" /> TULIS
+                                            ARTIKEL
                                         </Link>
                                     )}
                                 </div>

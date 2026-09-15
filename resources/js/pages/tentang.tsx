@@ -1,25 +1,20 @@
-import React from 'react';
-import { Head, usePage } from '@inertiajs/react';
-import { PublicNavbar } from '@/components/public-navbar';
-import { motion, Variants } from 'framer-motion';
+import { Head } from '@inertiajs/react';
+import type { Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-    Shield,
-    Target,
     Users,
     Landmark,
     Award,
-    BookOpen,
     MapPin,
-    Calendar,
     FileText,
-    Phone,
     Building2,
-    Briefcase,
     GraduationCap,
     Lightbulb,
 } from 'lucide-react';
-import { ProfilPerpus } from '@/types/my-type/profil-perpus';
-import { User } from '@/types';
+import React from 'react';
+import { PublicNavbar } from '@/components/public-navbar';
+import type { User } from '@/types';
+import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
 
 interface AboutProps {
     profile: ProfilPerpus | null;
@@ -306,8 +301,10 @@ const About: React.FC<AboutProps> = ({ profile, officers }) => {
                                 if (
                                     officer.email ===
                                     'wirawanmahardika10@gmail.com'
-                                )
+                                ) {
                                     return null;
+                                }
+
                                 return (
                                     <motion.div
                                         key={officer.id}

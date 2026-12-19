@@ -56,10 +56,10 @@ export default function KegiatanIndex({ kegiatan }: { kegiatan: Kegiatan[] }) {
         };
 
         if (editingItem) {
-put(`/kegiatan/${editingItem.id}`, options);
-} else {
-post('/kegiatan', options);
-}
+            put(`/kegiatan/${editingItem.id}`, options);
+        } else {
+            post('/kegiatan', options);
+        }
     };
 
     return (

@@ -200,8 +200,7 @@ export default function EditProfile({ profile }: { profile: ProfilPerpus }) {
                                             setData(
                                                 'sifat_bangunan',
                                                 e.target.value as
-                                                    | 'gabung'
-                                                    | 'sendiri',
+                                                    'gabung' | 'sendiri',
                                             )
                                         }
                                         className="w-full rounded-xl border border-input bg-muted/20 px-4 py-3 text-sm outline-none focus:border-primary"

@@ -22,8 +22,8 @@ export function NavMain({ items = [] }: { items: NavItem[] }) {
                         item.title === 'Operator' &&
                         auth.user.role === 'petugas'
                     ) {
-return null;
-}
+                        return null;
+                    }
 
                     return (
                         <SidebarMenuItem key={item.title}>

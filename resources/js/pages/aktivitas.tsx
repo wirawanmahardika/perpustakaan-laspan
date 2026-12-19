@@ -1,5 +1,4 @@
 import { Link, router } from '@inertiajs/react';
-import type { Variants } from 'framer-motion';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Search,
@@ -49,22 +48,6 @@ const Index: React.FC<Props> = ({ profile, activities, filters, seo }) => {
                 replace: true,
             },
         );
-    };
-
-    // Konfigurasi variasi animasi framer-motion untuk kelancaran pemuatan grid
-    const containerVariants: Variants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.04 } },
-    };
-
-    const itemVariants: Variants = {
-        hidden: { opacity: 0, scale: 0.98, y: 10 },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            transition: { type: 'spring', stiffness: 130, damping: 16 },
-        },
     };
 
     // Pemetaan tipe kegiatan ke label representatif terformat
@@ -157,23 +140,62 @@ const Index: React.FC<Props> = ({ profile, activities, filters, seo }) => {
 
                 {/* Grid Visualisasi Berita Kegiatan */}
                 {activities.data.length > 0 ? (
-                    <motion.div
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3"
-                    >
-                        <AnimatePresence mode="popLayout">
-                            {activities.data.map((act) => {
+                    <div className="relative grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+                        <AnimatePresence mode="popLayout" initial={true}>
+                            {activities.data.map((act, index) => {
                                 const hasArticle =
                                     act.artikel && act.artikel.trim() !== '';
 
                                 return (
                                     <motion.div
                                         key={act.id}
-                                        variants={itemVariants}
-                                        layout
-                                        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white shadow-xs transition-all ${
+                                        layout="position"
+                                        initial={{
+                                            opacity: 0,
+                                            y: 12,
+                                            scale: 0.97,
+                                        }}
+                                        animate={{
+                                            opacity: 1,
+                                            y: 0,
+                                            scale: 1,
+                                        }}
+                                        exit={{
+                                            opacity: 0,
+                                            scale: 0.95,
+                                            transition: { duration: 0.16 },
+                                        }}
+                                        transition={{
+                                            layout: {
+                                                type: 'spring',
+                                                stiffness: 280,
+                                                damping: 28,
+                                            },
+                                            opacity: {
+                                                duration: 0.22,
+                                                delay: Math.min(
+                                                    index * 0.035,
+                                                    0.21,
+                                                ),
+                                            },
+                                            y: {
+                                                type: 'spring',
+                                                stiffness: 220,
+                                                damping: 24,
+                                                delay: Math.min(
+                                                    index * 0.035,
+                                                    0.21,
+                                                ),
+                                            },
+                                            scale: {
+                                                duration: 0.22,
+                                                delay: Math.min(
+                                                    index * 0.035,
+                                                    0.21,
+                                                ),
+                                            },
+                                        }}
+                                        className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-white shadow-xs transition-[border-color,box-shadow] duration-200 ${
                                             hasArticle
                                                 ? 'cursor-pointer border-slate-200/60 hover:border-blue-500/30 hover:shadow-md dark:border-slate-800/60 dark:bg-slate-900'
                                                 : 'cursor-not-allowed border-slate-200/30 bg-slate-100/40 dark:border-slate-900/40 dark:bg-slate-950/20'
@@ -248,10 +270,15 @@ const Index: React.FC<Props> = ({ profile, activities, filters, seo }) => {
                                 );
                             })}
                         </AnimatePresence>
-                    </motion.div>
+                    </div>
                 ) : (
                     /* Tampilan Kasus Kosong Jika Pencarian Gagal Menemukan Hasil */
-                    <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 py-20 text-center shadow-xs dark:border-slate-800/80 dark:bg-slate-900">
+                    <motion.div
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25 }}
+                        className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 py-20 text-center shadow-xs dark:border-slate-800/80 dark:bg-slate-900"
+                    >
                         <FolderOpen
                             size={36}
                             className="mx-auto mb-3 text-slate-300 dark:text-slate-700"
@@ -263,7 +290,7 @@ const Index: React.FC<Props> = ({ profile, activities, filters, seo }) => {
                             Belum ada rilis dokumentasi kegiatan resmi untuk
                             kategori penelusuran ini.
                         </p>
-                    </div>
+                    </motion.div>
                 )}
 
                 {/* Kontrol Navigasi Halaman / Pagination Berkelas */}

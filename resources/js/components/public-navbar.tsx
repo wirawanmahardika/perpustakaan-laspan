@@ -13,6 +13,7 @@ import {
     LayoutDashboard,
 } from 'lucide-react';
 import React, { useState } from 'react';
+import AppearanceToggleDropdown from '@/components/appearance-dropdown';
 
 interface NavItem {
     title: string;
@@ -95,28 +96,33 @@ export const PublicNavbar: React.FC = () => {
                         {/* Garis Pembatas Vertikal */}
                         <div className="h-4 w-px bg-slate-200 dark:bg-slate-800" />
 
-                        {/* Tombol Login / Dashboard Dinamis */}
-                        {auth?.user ? (
-                            <Link
-                                href="/dashboard"
-                                className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase shadow-sm transition-all hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
-                            >
-                                <LayoutDashboard size={14} />
-                                Panel Admin
-                            </Link>
-                        ) : (
-                            <Link
-                                href="/login"
-                                className="flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-[10px] font-black tracking-widest text-slate-700 uppercase transition-all hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900"
-                            >
-                                <LogIn size={14} />
-                                Masuk
-                            </Link>
-                        )}
+                        <div className="flex items-center gap-2">
+                            <AppearanceToggleDropdown />
+
+                            {/* Tombol Login / Dashboard Dinamis */}
+                            {auth?.user ? (
+                                <Link
+                                    href="/dashboard"
+                                    className="flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-[10px] font-black tracking-widest text-white uppercase shadow-sm transition-all hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+                                >
+                                    <LayoutDashboard size={14} />
+                                    Panel Admin
+                                </Link>
+                            ) : (
+                                <Link
+                                    href="/login"
+                                    className="flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-[10px] font-black tracking-widest text-slate-700 uppercase transition-all hover:bg-slate-50 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900"
+                                >
+                                    <LogIn size={14} />
+                                    Masuk
+                                </Link>
+                            )}
+                        </div>
                     </div>
 
-                    {/* Tombol Menu Mobile */}
-                    <div className="flex md:hidden">
+                    {/* Tombol Tema & Menu Mobile */}
+                    <div className="flex items-center gap-2 md:hidden">
+                        <AppearanceToggleDropdown />
                         <button
                             type="button"
                             aria-label={

@@ -59,6 +59,15 @@ class ProfilPerpus extends Model
             ['id' => 1],
             [
                 'nama_perpustakaan' => 'Perpustakaan Desa',
+                'alamat' => '-',
+                'desa_kelurahan' => '-',
+                'kecamatan' => '-',
+                'kabupaten_kota' => '-',
+                'provinsi' => '-',
+                'kontak' => '-',
+                'tahun_berdiri' => (int) date('Y'),
+                'nomor_sk' => '-',
+                'sifat_bangunan' => 'gabung',
                 'media_sosial' => [
                     'facebook' => '',
                     'instagram' => '',

@@ -20,7 +20,7 @@ class ActivityLogController extends Controller
 
     public function readArtikel(int $id)
     {
-        $activity = ActivityLog::where('id', '=', $id, null)->first();
+        $activity = ActivityLog::findOrFail($id);
 
         return inertia('kegiatan/read-artikel', [
             'activity' => $activity,
@@ -30,7 +30,7 @@ class ActivityLogController extends Controller
     public function artikelEditor(int $id)
     {
         return inertia('kegiatan/artikel', [
-            'kegiatan' => ActivityLog::find($id, '*'),
+            'kegiatan' => ActivityLog::findOrFail($id),
         ]);
     }
 

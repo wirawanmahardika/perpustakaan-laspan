@@ -18,7 +18,7 @@ class DashboardController extends Controller
             ->groupBy('kategori')
             ->pluck('total', 'kategori');
 
-        $profile = ProfilPerpus::first('*');
+        $profile = ProfilPerpus::getSingleton();
         $isProfileComplete = $profile && $profile->nama_perpustakaan && $profile->npp;
 
         return Inertia::render('dashboard', [

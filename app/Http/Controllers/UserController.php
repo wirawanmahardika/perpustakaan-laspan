@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules;
 
 class UserController extends Controller
@@ -67,7 +69,22 @@ class UserController extends Controller
     {
         Gate::authorize('delete', $user);
 
-        $user->delete();
+        $filePaths = $user->sertifikats()
+            ->pluck('file_path')
+            ->filter()
+            ->all();
+
+        if ($user->avatar_path) {
+            $filePaths[] = $user->avatar_path;
+        }
+
+        DB::transaction(function () use ($user): void {
+            $user->delete();
+        });
+
+        foreach ($filePaths as $path) {
+            Storage::delete($path);
+        }
 
         return Redirect::back()->with('message', 'Petugas berhasil dihapus.');
     }

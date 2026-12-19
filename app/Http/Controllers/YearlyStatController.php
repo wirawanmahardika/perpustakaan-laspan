@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\YearlyStat;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class YearlyStatController extends Controller
@@ -11,16 +12,16 @@ class YearlyStatController extends Controller
     public function index()
     {
         return Inertia::render('stats/index', [
-            'stats' => YearlyStat::orderBy('tahun', 'desc')->get(),
+            'stats' => YearlyStat::all(),
         ]);
     }
 
     public function updateOrCreate(Request $request)
     {
         $validated = $request->validate([
-            'tahun' => 'required|digits:4',
+            'tahun' => 'required|integer|min:1901|max:2155',
             'jumlah_koleksi' => 'required|integer|min:0',
-            'penambahan_koleksi' => 'required|integer|min:0', // Pastikan nama kolom di DB sama
+            'penambahan_koleksi' => 'required|integer|min:0',
             'jumlah_anggota' => 'required|integer|min:0',
             'jumlah_pengunjung' => 'required|integer|min:0',
             'jumlah_peminjaman' => 'required|integer|min:0',
@@ -31,16 +32,36 @@ class YearlyStatController extends Controller
             'analisis_minat_baca' => 'nullable|string',
         ]);
 
-        $dataToSave = collect($validated)->map(function ($value) {
-            return is_numeric($value) ? (int) $value : $value;
-        })->toArray();
+        $numericFields = [
+            'tahun',
+            'jumlah_koleksi',
+            'penambahan_koleksi',
+            'jumlah_anggota',
+            'jumlah_pengunjung',
+            'jumlah_peminjaman',
+            'buku_dibaca',
+            'koleksi_fiksi',
+            'koleksi_nonfiksi',
+            'koleksi_digital',
+        ];
 
-        // Gunakan updateOrCreate berdasarkan rekam tahun agar tidak ada duplikasi tahun yang sama
+        $dataToSave = $validated;
+
+        foreach ($numericFields as $field) {
+            $dataToSave[$field] = (int) $dataToSave[$field];
+        }
+
+        if (($dataToSave['koleksi_fiksi'] + $dataToSave['koleksi_nonfiksi']) > $dataToSave['jumlah_koleksi']) {
+            throw ValidationException::withMessages([
+                'jumlah_koleksi' => 'Jumlah koleksi tidak boleh lebih kecil dari total koleksi fiksi dan nonfiksi.',
+            ]);
+        }
+
         YearlyStat::updateOrCreate(
             ['tahun' => $dataToSave['tahun']],
             $dataToSave
         );
 
-        return back()->with('message', 'Statistik tahun '.$request->tahun.' berhasil diperbarui');
+        return back()->with('message', 'Statistik tahun '.$dataToSave['tahun'].' berhasil diperbarui');
     }
 }

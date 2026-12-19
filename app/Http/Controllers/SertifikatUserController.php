@@ -5,9 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\SertifikatUser;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
+use Throwable;
 
 class SertifikatUserController extends Controller
 {
@@ -30,20 +32,34 @@ class SertifikatUserController extends Controller
             'sertifikat_baru.*.file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         ]);
 
-        foreach ($request->file('sertifikat_baru') as $index => $fileData) {
-            if (isset($fileData['file'])) {
-                $path = $fileData['file']->storePublicly('sertifikats');
-                $textData = $request->input("sertifikat_baru.{$index}");
-                $user->sertifikats()->create([
-                    'nama_sertifikat' => $textData['nama_sertifikat'],
-                    'penerbit' => $textData['penerbit'],
-                    'tahun_terbit' => $textData['tahun_terbit'],
-                    'file_path' => $path,
-                ]);
+        $uploadedPaths = [];
+
+        try {
+            DB::transaction(function () use ($request, $user, &$uploadedPaths): void {
+                foreach ($request->file('sertifikat_baru') as $index => $fileData) {
+                    if (isset($fileData['file'])) {
+                        $path = $fileData['file']->storePublicly('sertifikats');
+                        $uploadedPaths[] = $path;
+                        $textData = $request->input("sertifikat_baru.{$index}");
+
+                        $user->sertifikats()->create([
+                            'nama_sertifikat' => $textData['nama_sertifikat'],
+                            'penerbit' => $textData['penerbit'],
+                            'tahun_terbit' => $textData['tahun_terbit'],
+                            'file_path' => $path,
+                        ]);
+                    }
+                }
+            });
+        } catch (Throwable $e) {
+            if ($uploadedPaths !== []) {
+                Storage::delete($uploadedPaths);
             }
+
+            throw $e;
         }
 
-        return Redirect::back()->with('message', 'Seluruh berkas sertifikat baru berhasil diunggah ke S3.');
+        return Redirect::back()->with('message', 'Seluruh berkas sertifikat baru berhasil diunggah.');
     }
 
     public function destroySertifikat(SertifikatUser $sertifikat)

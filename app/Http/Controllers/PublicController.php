@@ -15,7 +15,7 @@ class PublicController extends Controller
     public function index()
     {
         return Inertia::render('welcome', [
-            'profile' => ProfilPerpus::first('*'),
+            'profile' => ProfilPerpus::getSingleton(),
             'activities' => ActivityLog::orderBy('tanggal', 'desc')->take(4)->get(),
             'latest_stats' => YearlyStat::orderBy('tahun', 'desc')->first(),
             'documents' => Document::orderBy('created_at', 'desc')->take(8)->get(),
@@ -29,7 +29,7 @@ class PublicController extends Controller
 
     public function about()
     {
-        $profile = ProfilPerpus::first('*');
+        $profile = ProfilPerpus::getSingleton();
         $officers = User::query()
             ->select([
                 'id',
@@ -52,7 +52,7 @@ class PublicController extends Controller
 
     public function documents()
     {
-        $profile = ProfilPerpus::first('*');
+        $profile = ProfilPerpus::getSingleton();
         $documents = Document::orderBy('created_at', 'desc')->get();
 
         return Inertia::render('document', [
@@ -64,7 +64,7 @@ class PublicController extends Controller
     public function contact()
     {
         // Mengambil rekaman data profil pertama untuk memuat relasi kontak dan alamat resmi
-        $profile = ProfilPerpus::first('*');
+        $profile = ProfilPerpus::getSingleton();
 
         return Inertia::render('kontak', [
             'profile' => $profile,

@@ -1,10 +1,11 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import {
-    LayoutDashboard,
     CalendarDays,
-    Library,
-    FileArchive,
     ChartAreaIcon,
+    FileArchive,
+    FileBadge,
+    LayoutDashboard,
+    Library,
     User,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -23,40 +24,8 @@ import {
 import { dashboard, kegiatan, profileEdit, users } from '@/routes/admin';
 import { index } from '@/routes/documents';
 import { index as StatsIndex } from '@/routes/stats/index';
+import { create as sertifikatCreate } from '@/routes/users/sertifikat';
 import type { NavItem } from '@/types';
-
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutDashboard,
-    },
-    {
-        title: 'Stats',
-        href: StatsIndex(),
-        icon: ChartAreaIcon,
-    },
-    {
-        title: 'Kegiatan',
-        href: kegiatan(),
-        icon: CalendarDays,
-    },
-    {
-        title: 'Info Perpus',
-        href: profileEdit(),
-        icon: Library,
-    },
-    {
-        title: 'Documents',
-        href: index(),
-        icon: FileArchive,
-    },
-    {
-        title: 'Operator',
-        href: users(),
-        icon: User,
-    },
-];
 
 const footerNavItems: NavItem[] = [
     // {
@@ -72,6 +41,58 @@ const footerNavItems: NavItem[] = [
 ];
 
 export function AppSidebar() {
+    const { auth } = usePage().props;
+    const isAdmin = auth.user?.role === 'admin';
+
+    const mainNavItems: NavItem[] = [
+        {
+            title: 'Dashboard',
+            href: dashboard(),
+            icon: LayoutDashboard,
+        },
+        {
+            title: 'Stats',
+            href: StatsIndex(),
+            icon: ChartAreaIcon,
+        },
+        {
+            title: 'Kegiatan',
+            href: kegiatan(),
+            icon: CalendarDays,
+        },
+        ...(isAdmin
+            ? [
+                  {
+                      title: 'Info Perpus',
+                      href: profileEdit(),
+                      icon: Library,
+                  },
+              ]
+            : []),
+        {
+            title: 'Documents',
+            href: index(),
+            icon: FileArchive,
+        },
+        ...(isAdmin
+            ? [
+                  {
+                      title: 'Operator',
+                      href: users(),
+                      icon: User,
+                  },
+              ]
+            : auth.user
+              ? [
+                    {
+                        title: 'Sertifikat Saya',
+                        href: sertifikatCreate(auth.user.id),
+                        icon: FileBadge,
+                    },
+                ]
+              : []),
+    ];
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

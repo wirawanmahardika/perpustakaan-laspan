@@ -15,6 +15,8 @@ class UserController extends Controller
 {
     public function index()
     {
+        Gate::authorize('viewAny', User::class);
+
         return inertia('users/index', [
             'users' => User::with('sertifikats')->orderBy('role', 'asc')->get(),
         ]);
@@ -47,7 +49,9 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
-        Gate::authorize('update', $user);
+        $newRole = is_string($request->input('role')) ? $request->input('role') : null;
+
+        Gate::authorize('update', [$user, $newRole]);
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',

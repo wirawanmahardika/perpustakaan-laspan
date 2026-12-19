@@ -4,12 +4,15 @@ namespace App\Http\Controllers;
 
 use App\Models\ProfilPerpus;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Redirect;
 
 class PerpusProfileController extends Controller
 {
     public function editView()
     {
+        Gate::authorize('update', ProfilPerpus::class);
+
         // Menggunakan method getSingleton agar selalu ada data default jika DB kosong
         return inertia('profile/edit', [
             'profile' => ProfilPerpus::getSingleton(),
@@ -18,6 +21,8 @@ class PerpusProfileController extends Controller
 
     public function editProfile(Request $request)
     {
+        Gate::authorize('update', ProfilPerpus::class);
+
         // 1. Validasi data - Disinkronkan dengan schema terbaru (termasuk media_sosial)
         $validated = $request->validate([
             'nama_perpustakaan' => 'required|string|max:255',

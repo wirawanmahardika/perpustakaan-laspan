@@ -1,15 +1,16 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import {
+    ArrowLeft,
     Building2,
     Calendar,
-    FileUp,
-    Trash2,
     ExternalLink,
-    ArrowLeft,
+    FileUp,
     Plus,
-    X,
     Save,
+    Trash2,
+    X,
 } from 'lucide-react';
+import { dashboard, users } from '@/routes/admin';
 
 interface Sertifikat {
     id: number;
@@ -29,6 +30,9 @@ interface User {
 }
 
 export default function SertifikatCreate({ user }: { user: User }) {
+    const { auth } = usePage().props;
+    const isAdmin = auth.user?.role === 'admin';
+
     const { data, setData, post, processing, errors, reset } = useForm({
         _method: 'POST',
         sertifikat_baru: [] as Array<{
@@ -95,7 +99,11 @@ export default function SertifikatCreate({ user }: { user: User }) {
                     <div className="flex items-center gap-4">
                         <button
                             type="button"
-                            onClick={() => router.get('/users')}
+                            onClick={() =>
+                                router.get(
+                                    isAdmin ? users().url : dashboard().url,
+                                )
+                            }
                             className="rounded-xl border border-border bg-card p-3 shadow-sm transition-colors hover:bg-muted"
                         >
                             <ArrowLeft className="h-4 w-4" />

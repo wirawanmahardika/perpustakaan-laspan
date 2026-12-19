@@ -6,6 +6,7 @@ use App\Models\SertifikatUser;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -15,6 +16,8 @@ class SertifikatUserController extends Controller
 {
     public function createSertifikat(User $user)
     {
+        Gate::authorize('viewAny', [SertifikatUser::class, $user]);
+
         $user->load('sertifikats');
 
         return Inertia::render('users/sertifikat-create', [
@@ -24,6 +27,8 @@ class SertifikatUserController extends Controller
 
     public function storeSertifikat(Request $request, User $user)
     {
+        Gate::authorize('create', [SertifikatUser::class, $user]);
+
         $request->validate([
             'sertifikat_baru' => 'required|array|min:1',
             'sertifikat_baru.*.nama_sertifikat' => 'required|string|max:255',
@@ -64,10 +69,12 @@ class SertifikatUserController extends Controller
 
     public function destroySertifikat(SertifikatUser $sertifikat)
     {
+        Gate::authorize('delete', $sertifikat);
+
         if (Storage::exists($sertifikat->file_path)) {
             Storage::delete($sertifikat->file_path);
         }
-        $sertifikat->delete(null);
+        $sertifikat->delete();
 
         return Redirect::back()->with('message', 'Sertifikat berhasil dihapus dari riwayat.');
     }

@@ -5,10 +5,12 @@ namespace App\Http\Controllers\Settings;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -63,12 +65,29 @@ class ProfileController extends Controller
     public function destroy(ProfileDeleteRequest $request): RedirectResponse
     {
         $user = $request->user();
-        if ($user->avatar_path && Storage::exists($user->avatar_path)) {
-            Storage::delete($user->avatar_path);
+
+        if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 1) {
+            abort(403, 'Akun admin terakhir tidak dapat dihapus.');
+        }
+
+        $filePaths = $user->sertifikats()
+            ->pluck('file_path')
+            ->filter()
+            ->all();
+
+        if ($user->avatar_path) {
+            $filePaths[] = $user->avatar_path;
         }
 
         Auth::logout();
-        $user->delete(null);
+
+        DB::transaction(function () use ($user): void {
+            $user->delete();
+        });
+
+        foreach ($filePaths as $path) {
+            Storage::delete($path);
+        }
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

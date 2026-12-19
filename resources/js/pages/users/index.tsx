@@ -1,4 +1,4 @@
-import { Head, router, useForm } from '@inertiajs/react';
+import { Head, router, useForm, usePage } from '@inertiajs/react';
 import * as Dialog from '@radix-ui/react-dialog';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import {
@@ -19,6 +19,7 @@ import { useState } from 'react';
 import type { User } from '@/types';
 
 export default function UserIndex({ users }: { users: User[] }) {
+    const { auth } = usePage().props;
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingUser, setEditingUser] = useState<User | null>(null);
 
@@ -172,6 +173,11 @@ export default function UserIndex({ users }: { users: User[] }) {
                                     </td>
                                     <td className="p-5 text-right">
                                         <ActionDropdown
+                                            canEdit={
+                                                user.role !== 'admin' ||
+                                                user.id === auth.user?.id
+                                            }
+                                            canDelete={user.role !== 'admin'}
                                             onEdit={() => openEditModal(user)}
                                             onDelete={() => deleteUser(user.id)}
                                             onManageSertifikat={() => {
@@ -210,6 +216,11 @@ export default function UserIndex({ users }: { users: User[] }) {
                                     </div>
                                 </div>
                                 <ActionDropdown
+                                    canEdit={
+                                        user.role !== 'admin' ||
+                                        user.id === auth.user?.id
+                                    }
+                                    canDelete={user.role !== 'admin'}
                                     onEdit={() => openEditModal(user)}
                                     onDelete={() => deleteUser(user.id)}
                                     onManageSertifikat={() => {
@@ -311,6 +322,10 @@ export default function UserIndex({ users }: { users: User[] }) {
                                     <FormSelect
                                         label="Akses Sistem"
                                         value={data.role}
+                                        disabled={editingUser?.role === 'admin'}
+                                        disabled={
+                                            editingUser?.role === 'admin'
+                                        }
                                         onChange={(v: any) =>
                                             setData('role', v as any)
                                         }
@@ -386,7 +401,13 @@ function FormInput({
     );
 }
 
-function FormSelect({ label, value, onChange, options }: any) {
+function FormSelect({
+    label,
+    value,
+    onChange,
+    options,
+    disabled = false,
+}: any) {
     return (
         <div className="space-y-1.5">
             <label className="ml-1 text-[9px] font-black tracking-widest text-muted-foreground uppercase">
@@ -394,8 +415,9 @@ function FormSelect({ label, value, onChange, options }: any) {
             </label>
             <select
                 value={value}
+                disabled={disabled}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full rounded-xl border border-input bg-muted/20 px-4 py-3 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-input bg-muted/20 px-4 py-3 text-sm outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-60"
             >
                 {options.map((opt: any) => (
                     <option key={opt.value} value={opt.value}>
@@ -421,7 +443,13 @@ function StatCard({ label, value, icon }: any) {
     );
 }
 // UBAH bagian parameter untuk menerima properti onManageSertifikat
-function ActionDropdown({ onEdit, onDelete, onManageSertifikat }: any) {
+function ActionDropdown({
+    canEdit = true,
+    canDelete = true,
+    onEdit,
+    onDelete,
+    onManageSertifikat,
+}: any) {
     return (
         <DropdownMenu.Root>
             <DropdownMenu.Trigger className="h-8 w-8 rounded-lg bg-muted/50 transition-colors hover:bg-muted">
@@ -437,21 +465,30 @@ function ActionDropdown({ onEdit, onDelete, onManageSertifikat }: any) {
                         <FileBadge className="h-3 w-3" /> Kelola Sertifikat
                     </DropdownMenu.Item>
 
-                    <DropdownMenu.Separator className="my-1 h-px bg-muted" />
+                    {canEdit && (
+                        <>
+                            <DropdownMenu.Separator className="my-1 h-px bg-muted" />
+                            <DropdownMenu.Item
+                                onClick={onEdit}
+                                className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold uppercase outline-none hover:bg-primary/10"
+                            >
+                                <Edit3 className="h-3 w-3 text-primary" /> Edit
+                                Petugas
+                            </DropdownMenu.Item>
+                        </>
+                    )}
 
-                    <DropdownMenu.Item
-                        onClick={onEdit}
-                        className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold uppercase outline-none hover:bg-primary/10"
-                    >
-                        <Edit3 className="h-3 w-3 text-primary" /> Edit Petugas
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Separator className="my-1 h-px bg-muted" />
-                    <DropdownMenu.Item
-                        onClick={onDelete}
-                        className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold text-destructive uppercase outline-none hover:bg-destructive/10"
-                    >
-                        <Trash2 className="h-3 w-3" /> Hapus
-                    </DropdownMenu.Item>
+                    {canDelete && (
+                        <>
+                            <DropdownMenu.Separator className="my-1 h-px bg-muted" />
+                            <DropdownMenu.Item
+                                onClick={onDelete}
+                                className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[10px] font-bold text-destructive uppercase outline-none hover:bg-destructive/10"
+                            >
+                                <Trash2 className="h-3 w-3" /> Hapus
+                            </DropdownMenu.Item>
+                        </>
+                    )}
                 </DropdownMenu.Content>
             </DropdownMenu.Portal>
         </DropdownMenu.Root>

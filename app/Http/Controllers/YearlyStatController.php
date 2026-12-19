@@ -86,7 +86,7 @@ class YearlyStatController extends Controller
         $totalBorrowingsThisYear = Borrowing::whereYear('tanggal_pinjam', $tahun)->count();
         $returnedThisYear = Borrowing::whereYear('tanggal_kembali', $tahun)->where('status', 'kembali')->count();
 
-        $existing = YearlyStat::where('tahun', $tahun)->first();
+        $existing = YearlyStat::query()->where('tahun', $tahun)->first();
 
         YearlyStat::updateOrCreate(
             ['tahun' => $tahun],

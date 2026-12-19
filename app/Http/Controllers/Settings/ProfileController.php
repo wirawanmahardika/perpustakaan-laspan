@@ -7,7 +7,6 @@ use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
 use App\Models\User;
 use App\Support\SafeFileStorage;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -25,7 +24,6 @@ class ProfileController extends Controller
     public function edit(Request $request): Response
     {
         return Inertia::render('settings/profile', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
         ]);
     }
@@ -80,7 +78,7 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 1) {
+        if ($user->role === 'admin' && User::query()->where('role', 'admin')->count('*') <= 1) {
             abort(403, 'Akun admin terakhir tidak dapat dihapus.');
         }
 

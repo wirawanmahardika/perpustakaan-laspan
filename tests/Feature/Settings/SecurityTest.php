@@ -79,6 +79,7 @@ test('security page renders without two factor when feature is disabled', functi
 
 test('password can be updated', function () {
     $user = User::factory()->create();
+    $originalRememberToken = $user->remember_token;
 
     $response = $this
         ->actingAs($user)
@@ -93,7 +94,10 @@ test('password can be updated', function () {
         ->assertSessionHasNoErrors()
         ->assertRedirect(route('security.edit'));
 
-    expect(Hash::check('new-password', $user->refresh()->password))->toBeTrue();
+    $user->refresh();
+
+    expect(Hash::check('new-password', $user->password))->toBeTrue();
+    expect($user->remember_token)->not->toBe($originalRememberToken);
 });
 
 test('correct password must be provided to update password', function () {

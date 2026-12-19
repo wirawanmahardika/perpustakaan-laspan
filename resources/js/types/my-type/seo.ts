@@ -5,6 +5,7 @@ export interface SeoMeta {
     robots: string;
     type: string;
     image: string;
+    image_alt?: string;
     site_name: string;
     locale: string;
     published_time?: string | null;

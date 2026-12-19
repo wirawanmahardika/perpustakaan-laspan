@@ -32,7 +32,8 @@ class Seo
             'canonical' => $canonical,
             'robots' => $robots,
             'type' => $type,
-            'image' => $image ?: url('/apple-touch-icon.png'),
+            'image' => $image ?: url('/og-perpustakaan.png'),
+            'image_alt' => "Portal Resmi {$siteName}",
             'site_name' => $siteName,
             'locale' => 'id_ID',
             'published_time' => $publishedTime,
@@ -203,10 +204,10 @@ class Seo
                 'name' => $siteName,
                 'logo' => [
                     '@type' => 'ImageObject',
-                    'url' => url('/apple-touch-icon.png'),
+                    'url' => url('/logo-perpustakaan.png'),
                 ],
             ],
-            'image' => url('/apple-touch-icon.png'),
+            'image' => url('/og-perpustakaan.png'),
         ], fn (mixed $value) => $value !== null && $value !== '');
 
         return self::make(
@@ -263,8 +264,8 @@ class Seo
             '@type' => 'Library',
             'name' => self::siteName($profile),
             'url' => route('home'),
-            'logo' => url('/apple-touch-icon.png'),
-            'image' => url('/apple-touch-icon.png'),
+            'logo' => url('/logo-perpustakaan.png'),
+            'image' => url('/og-perpustakaan.png'),
             'telephone' => self::validField($profile->kontak),
             'address' => count($address) > 2 ? $address : null,
             'sameAs' => $sameAs !== [] ? $sameAs : null,

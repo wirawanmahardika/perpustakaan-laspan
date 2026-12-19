@@ -72,6 +72,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ seo, fallbackTitle }) => {
                     content={seo.image}
                 />
             )}
+            {seo?.image_alt && (
+                <meta
+                    head-key="og:image:alt"
+                    property="og:image:alt"
+                    content={seo.image_alt}
+                />
+            )}
             {seo?.published_time && (
                 <meta
                     head-key="article:published_time"
@@ -89,7 +96,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ seo, fallbackTitle }) => {
             <meta
                 head-key="twitter:card"
                 name="twitter:card"
-                content="summary"
+                content="summary_large_image"
             />
             <meta
                 head-key="twitter:title"

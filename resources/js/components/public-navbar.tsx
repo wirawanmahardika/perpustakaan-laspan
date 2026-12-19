@@ -52,9 +52,12 @@ export const PublicNavbar: React.FC = () => {
                     <div className="flex items-center gap-3">
                         <Link href="/" className="flex items-center gap-2">
                             <img
-                                src="/logo-noname.png"
+                                src="/logo-perpustakaan.png"
                                 alt={`Logo ${String(props.name || 'Perpustakaan')}`}
-                                className="w-10"
+                                width={40}
+                                height={40}
+                                decoding="async"
+                                className="h-10 w-10 object-contain"
                             />
                             {/* <BookOpen size={18} /> */}
                             <span className="font-sans text-xs font-black tracking-widest text-slate-900 uppercase dark:text-white">

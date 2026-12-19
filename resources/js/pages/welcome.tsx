@@ -430,6 +430,10 @@ const Welcome: React.FC<Props> = ({
                                     <img
                                         src={user.avatar}
                                         alt={user.name}
+                                        width={56}
+                                        height={56}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="h-full w-full object-cover"
                                     />
                                 ) : (
@@ -486,6 +490,8 @@ const Welcome: React.FC<Props> = ({
                                     ) ? (
                                         <img
                                             src={`${doc.file_url}`}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="h-full w-full object-cover transition-transform group-hover:scale-110"
                                             alt={doc.keterangan}
                                         />

@@ -314,6 +314,10 @@ const About: React.FC<AboutProps> = ({ profile, officers, seo }) => {
                                                     <img
                                                         src={officer.avatar}
                                                         alt={officer.name}
+                                                        width={48}
+                                                        height={48}
+                                                        loading="lazy"
+                                                        decoding="async"
                                                         className="h-full w-full object-cover"
                                                     />
                                                 ) : (

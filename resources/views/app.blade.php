@@ -8,7 +8,8 @@
             $metaCanonical = $seoData['canonical'] ?? url()->current();
             $metaRobots = $seoData['robots'] ?? 'noindex, nofollow';
             $metaType = $seoData['type'] ?? 'website';
-            $metaImage = $seoData['image'] ?? url('/apple-touch-icon.png');
+            $metaImage = $seoData['image'] ?? url('/og-perpustakaan.png');
+            $metaImageAlt = $seoData['image_alt'] ?? config('app.name', 'Perpustakaan');
             $metaSiteName = $seoData['site_name'] ?? config('app.name', 'Perpustakaan');
             $metaLocale = $seoData['locale'] ?? 'id_ID';
             $jsonLdBlocks = $seoData['json_ld'] ?? [];
@@ -29,6 +30,9 @@
         <meta inertia="og:description" property="og:description" content="{{ $metaDescription }}">
         <meta inertia="og:url" property="og:url" content="{{ $metaCanonical }}">
         <meta inertia="og:image" property="og:image" content="{{ $metaImage }}">
+        <meta inertia="og:image:width" property="og:image:width" content="1200">
+        <meta inertia="og:image:height" property="og:image:height" content="630">
+        <meta inertia="og:image:alt" property="og:image:alt" content="{{ $metaImageAlt }}">
         @if (! empty($seoData['published_time']))
             <meta inertia="article:published_time" property="article:published_time" content="{{ $seoData['published_time'] }}">
         @endif
@@ -36,10 +40,11 @@
             <meta inertia="article:modified_time" property="article:modified_time" content="{{ $seoData['modified_time'] }}">
         @endif
 
-        <meta inertia="twitter:card" name="twitter:card" content="summary">
+        <meta inertia="twitter:card" name="twitter:card" content="summary_large_image">
         <meta inertia="twitter:title" name="twitter:title" content="{{ $metaTitle }}">
         <meta inertia="twitter:description" name="twitter:description" content="{{ $metaDescription }}">
         <meta inertia="twitter:image" name="twitter:image" content="{{ $metaImage }}">
+        <meta inertia="twitter:image:alt" name="twitter:image:alt" content="{{ $metaImageAlt }}">
 
         @foreach ($jsonLdBlocks as $schema)
             <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
@@ -72,8 +77,9 @@
         </style>
 
         <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/logo-noname.png" type="image/png">
+        <link rel="icon" href="/logo-perpustakaan.png" type="image/png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
 
         @fonts
 

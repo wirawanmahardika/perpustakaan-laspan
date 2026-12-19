@@ -31,7 +31,10 @@ test('home page renders server-side seo meta tags and json-ld schema', function 
     $response->assertSee('name="robots" content="index, follow"', false);
     $response->assertSee('rel="canonical" href="'.route('home').'"', false);
     $response->assertSee('property="og:title"', false);
-    $response->assertSee('name="twitter:card" content="summary"', false);
+    $response->assertSee('og-perpustakaan.png', false);
+    $response->assertSee('logo-perpustakaan.png', false);
+    $response->assertSee('rel="manifest" href="/site.webmanifest"', false);
+    $response->assertSee('name="twitter:card" content="summary_large_image"', false);
     $response->assertSee('application/ld+json', false);
     $response->assertSee('"@type":"Library"', false);
     $response->assertSee('"@type":"WebSite"', false);

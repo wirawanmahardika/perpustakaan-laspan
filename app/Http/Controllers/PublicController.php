@@ -19,14 +19,30 @@ class PublicController extends Controller
             'activities' => ActivityLog::orderBy('tanggal', 'desc')->take(4)->get(),
             'latest_stats' => YearlyStat::orderBy('tahun', 'desc')->first(),
             'documents' => Document::orderBy('created_at', 'desc')->take(8)->get(),
-            'officers' => User::all(),
+            'officers' => User::query()
+                ->select(['id', 'name', 'jabatan', 'pendidikan_terakhir', 'avatar'])
+                ->where('email', '!=', 'wirawanmahardika10@gmail.com')
+                ->orderBy('id', 'asc')
+                ->get(),
         ]);
     }
 
     public function about()
     {
         $profile = ProfilPerpus::first('*');
-        $officers = User::orderBy('id', 'asc')->get();
+        $officers = User::query()
+            ->select([
+                'id',
+                'name',
+                'jabatan',
+                'pendidikan_terakhir',
+                'kreativitas_karya',
+                'avatar',
+                'role',
+            ])
+            ->where('email', '!=', 'wirawanmahardika10@gmail.com')
+            ->orderBy('id', 'asc')
+            ->get();
 
         return Inertia::render('tentang', [
             'profile' => $profile,

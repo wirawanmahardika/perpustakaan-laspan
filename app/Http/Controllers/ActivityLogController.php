@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Support\HtmlSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
@@ -42,7 +43,10 @@ class ActivityLogController extends Controller
             'artikel.min' => 'Isi artikel terlalu pendek untuk standar akreditasi.',
         ]);
 
-        ActivityLog::where('id', '=', $id, null)->update(['artikel' => $request->artikel]);
+        $sanitizedArtikel = HtmlSanitizer::clean($request->artikel);
+
+        $kegiatan = ActivityLog::findOrFail($id);
+        $kegiatan->update(['artikel' => $sanitizedArtikel]);
 
         return redirect()->back()->with('message', 'Artikel berhasil diperbarui secara permanen.');
     }
@@ -80,6 +84,10 @@ class ActivityLogController extends Controller
             'testimoni' => 'nullable|string',
             'artikel' => 'nullable|string',
         ]);
+
+        if (array_key_exists('artikel', $validated)) {
+            $validated['artikel'] = HtmlSanitizer::clean($validated['artikel']);
+        }
 
         $kegiatan = ActivityLog::findOrFail($id);
         $kegiatan->update($validated);

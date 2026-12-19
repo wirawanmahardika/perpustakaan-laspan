@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Validation\Rules;
@@ -19,6 +20,8 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        Gate::authorize('create', User::class);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
@@ -42,6 +45,8 @@ class UserController extends Controller
 
     public function update(Request $request, User $user)
     {
+        Gate::authorize('update', $user);
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|lowercase|email|max:255|unique:users,email,'.$user->id,
@@ -58,16 +63,11 @@ class UserController extends Controller
     /**
      * Menghapus petugas.
      */
-    public function destroy(Request $request, User $user)
+    public function destroy(User $user)
     {
-        if ($user->role === 'admin') {
-            return Redirect::back()->with('error', 'Anda tidak dapat menghapus akun admin');
-        }
+        Gate::authorize('delete', $user);
 
-        if ($request->user()->role === 'petugas') {
-            return Redirect::back()->with('error', 'Anda tidak memiliki otoritas');
-        }
-        $user->delete(null);
+        $user->delete();
 
         return Redirect::back()->with('message', 'Petugas berhasil dihapus.');
     }

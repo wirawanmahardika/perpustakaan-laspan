@@ -123,7 +123,7 @@ export default function UserIndex({ users }: { users: User[] }) {
 
                 {/* Desktop Table View */}
                 <div className="hidden overflow-x-auto rounded-3xl border border-border bg-card shadow-sm md:block">
-                    <table className="w-full min-w-[800px] text-left">
+                    <table className="w-full min-w-200 text-left">
                         <thead className="bg-muted/30 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
                             <tr>
                                 <th className="p-5">Petugas / Jabatan</th>
@@ -323,9 +323,6 @@ export default function UserIndex({ users }: { users: User[] }) {
                                         label="Akses Sistem"
                                         value={data.role}
                                         disabled={editingUser?.role === 'admin'}
-                                        disabled={
-                                            editingUser?.role === 'admin'
-                                        }
                                         onChange={(v: any) =>
                                             setData('role', v as any)
                                         }

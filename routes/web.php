@@ -28,7 +28,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
     Route::get('/users/{user}/sertifikat', [SertifikatUserController::class, 'createSertifikat'])->name('users.sertifikat.create');
-    Route::post('/users/{user}/sertifikat', [SertifikatUserController::class, 'storeSertifikat'])->name('users.sertifikat.store');
+    Route::post('/users/{user}/sertifikat', [SertifikatUserController::class, 'storeSertifikat'])
+        ->middleware('throttle:20,1')
+        ->name('users.sertifikat.store');
     Route::delete('/sertifikat/{sertifikat}', [SertifikatUserController::class, 'destroySertifikat'])->name('sertifikat.destroy');
 
     Route::get('/profile/edit', [PerpusProfileController::class, 'editView'])->name('admin.profile-edit');
@@ -42,7 +44,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('/kegiatan/{id}', [ActivityLogController::class, 'destroy'])->name('kegiatan.destroy');
 
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
-    Route::post('/documents', [DocumentController::class, 'store'])->name('documents.store');
+    Route::post('/documents', [DocumentController::class, 'store'])
+        ->middleware('throttle:20,1')
+        ->name('documents.store');
     Route::delete('/documents/{id}', [DocumentController::class, 'destroy'])->name('documents.destroy');
 
     Route::get('/stats', [YearlyStatController::class, 'index'])->name('stats.index');

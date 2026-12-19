@@ -186,7 +186,7 @@ test('petugas can manage own certificates but cannot access or modify others cer
                 'nama_sertifikat' => 'Sertifikat Sendiri',
                 'penerbit' => 'Perpusnas',
                 'tahun_terbit' => 2025,
-                'file' => UploadedFile::fake()->create('own.pdf', 100, 'application/pdf'),
+                'file' => UploadedFile::fake()->createWithContent('own.pdf', "%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF\n"),
             ]],
         ])
         ->assertRedirect();
@@ -216,7 +216,7 @@ test('admin can manage certificates for any user', function () {
                 'nama_sertifikat' => 'Sertifikat Petugas',
                 'penerbit' => 'BNSP',
                 'tahun_terbit' => 2025,
-                'file' => UploadedFile::fake()->create('petugas.pdf', 100, 'application/pdf'),
+                'file' => UploadedFile::fake()->createWithContent('petugas.pdf', "%PDF-1.4\n1 0 obj\n<<>>\nendobj\n%%EOF\n"),
             ]],
         ])
         ->assertRedirect();

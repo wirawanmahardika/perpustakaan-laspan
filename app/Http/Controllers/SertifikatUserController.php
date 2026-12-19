@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\SertifikatUser;
 use App\Models\User;
+use App\Rules\SafeUploadedFile;
+use App\Support\SafeFileStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -30,11 +32,18 @@ class SertifikatUserController extends Controller
         Gate::authorize('create', [SertifikatUser::class, $user]);
 
         $request->validate([
-            'sertifikat_baru' => 'required|array|min:1',
+            'sertifikat_baru' => 'required|array|min:1|max:10',
             'sertifikat_baru.*.nama_sertifikat' => 'required|string|max:255',
             'sertifikat_baru.*.penerbit' => 'required|string|max:255',
             'sertifikat_baru.*.tahun_terbit' => 'required|integer|min:1900|max:'.date('Y'),
-            'sertifikat_baru.*.file' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
+            'sertifikat_baru.*.file' => [
+                'required',
+                'file',
+                'mimes:pdf,jpg,jpeg,png',
+                'extensions:pdf,jpg,jpeg,png',
+                'max:2048',
+                SafeUploadedFile::document(),
+            ],
         ]);
 
         $uploadedPaths = [];
@@ -43,7 +52,7 @@ class SertifikatUserController extends Controller
             DB::transaction(function () use ($request, $user, &$uploadedPaths): void {
                 foreach ($request->file('sertifikat_baru') as $index => $fileData) {
                     if (isset($fileData['file'])) {
-                        $path = $fileData['file']->storePublicly('sertifikats');
+                        $path = SafeFileStorage::storePublicly($fileData['file'], 'sertifikats');
                         $uploadedPaths[] = $path;
                         $textData = $request->input("sertifikat_baru.{$index}");
 
@@ -71,10 +80,13 @@ class SertifikatUserController extends Controller
     {
         Gate::authorize('delete', $sertifikat);
 
-        if (Storage::exists($sertifikat->file_path)) {
-            Storage::delete($sertifikat->file_path);
-        }
+        $filePath = $sertifikat->file_path;
+
         $sertifikat->delete();
+
+        if ($filePath && Storage::exists($filePath)) {
+            Storage::delete($filePath);
+        }
 
         return Redirect::back()->with('message', 'Sertifikat berhasil dihapus dari riwayat.');
     }

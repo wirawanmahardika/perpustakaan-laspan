@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
 use App\Models\User;
+use App\Support\SafeFileStorage;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 class ProfileController extends Controller
 {
@@ -35,22 +37,34 @@ class ProfileController extends Controller
     {
         $user = $request->user();
         $validatedData = $request->validated();
+        $oldAvatarPath = $user->avatar_path;
+        $newAvatarPath = null;
+
         if ($request->hasFile('avatar')) {
-            if ($user->avatar_path && Storage::exists($user->avatar_path)) {
-                Storage::delete($user->avatar_path);
+            $newAvatarPath = SafeFileStorage::storePublicly($request->file('avatar'), 'avatars');
+            $validatedData['avatar_path'] = $newAvatarPath;
+            $validatedData['avatar'] = Storage::url($newAvatarPath);
+        }
+
+        try {
+            $user->fill($validatedData);
+            if ($user->isDirty('email')) {
+                $user->email_verified_at = null;
             }
-            $path = $request->file('avatar')->storePublicly('avatars');
-            $pathUrl = Storage::url($path);
-            $validatedData['avatar_path'] = $path;
-            $validatedData['avatar'] = $pathUrl;
+
+            $user->save();
+        } catch (Throwable $e) {
+            if ($newAvatarPath !== null) {
+                Storage::delete($newAvatarPath);
+            }
+
+            throw $e;
         }
 
-        $user->fill($validatedData);
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
+        if ($newAvatarPath !== null && $oldAvatarPath && Storage::exists($oldAvatarPath)) {
+            Storage::delete($oldAvatarPath);
         }
 
-        $user->save();
         Inertia::flash('toast', [
             'type' => 'success',
             'message' => 'Berhasil mengubah profile.',

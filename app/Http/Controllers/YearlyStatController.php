@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
+use App\Models\BookCopy;
+use App\Models\Borrowing;
+use App\Models\Member;
 use App\Models\YearlyStat;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -63,5 +67,43 @@ class YearlyStatController extends Controller
         );
 
         return back()->with('message', 'Statistik tahun '.$dataToSave['tahun'].' berhasil diperbarui');
+    }
+
+    public function syncFromOperational(Request $request)
+    {
+        $validated = $request->validate([
+            'tahun' => 'nullable|integer|min:1901|max:2155',
+        ]);
+
+        $tahun = (int) ($validated['tahun'] ?? date('Y'));
+
+        $totalCopies = BookCopy::count();
+        $fiksiCopies = BookCopy::whereHas('book', fn ($q) => $q->where('jenis_koleksi', 'fiksi'))->count();
+        $nonfiksiCopies = BookCopy::whereHas('book', fn ($q) => $q->whereIn('jenis_koleksi', ['nonfiksi', 'referensi']))->count();
+        $digitalTitles = Book::where('jenis_koleksi', 'digital')->count();
+        $newCopiesThisYear = BookCopy::whereYear('created_at', $tahun)->count();
+        $totalActiveMembers = Member::where('status', 'aktif')->count();
+        $totalBorrowingsThisYear = Borrowing::whereYear('tanggal_pinjam', $tahun)->count();
+        $returnedThisYear = Borrowing::whereYear('tanggal_kembali', $tahun)->where('status', 'kembali')->count();
+
+        $existing = YearlyStat::where('tahun', $tahun)->first();
+
+        YearlyStat::updateOrCreate(
+            ['tahun' => $tahun],
+            [
+                'jumlah_koleksi' => max($totalCopies, $fiksiCopies + $nonfiksiCopies),
+                'penambahan_koleksi' => $newCopiesThisYear,
+                'jumlah_anggota' => $totalActiveMembers,
+                'jumlah_pengunjung' => $existing?->jumlah_pengunjung ?? 0,
+                'jumlah_peminjaman' => $totalBorrowingsThisYear,
+                'buku_dibaca' => max($returnedThisYear, $totalBorrowingsThisYear),
+                'koleksi_fiksi' => $fiksiCopies,
+                'koleksi_nonfiksi' => $nonfiksiCopies,
+                'koleksi_digital' => $digitalTitles,
+                'analisis_minat_baca' => $existing?->analisis_minat_baca,
+            ]
+        );
+
+        return back()->with('message', "Statistik tahun {$tahun} berhasil disinkronkan dari data katalog, anggota, dan sirkulasi.");
     }
 }

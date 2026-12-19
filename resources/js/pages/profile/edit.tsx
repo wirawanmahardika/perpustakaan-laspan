@@ -61,6 +61,10 @@ export default function EditProfile({ profile }: { profile: ProfilPerpus }) {
         jarak_ke_kabkota: profile?.jarak_ke_kabkota ?? 0,
         mata_pencaharian_utama: profile?.mata_pencaharian_utama ?? [],
         media_sosial: initialMedSos,
+        maks_buku_pinjam: profile?.maks_buku_pinjam ?? 3,
+        lama_pinjam_hari: profile?.lama_pinjam_hari ?? 7,
+        maks_perpanjangan: profile?.maks_perpanjangan ?? 1,
+        denda_per_hari: profile?.denda_per_hari ?? 1000,
     });
 
     const handleMedSosChange = (platform: string, value: string) => {
@@ -394,6 +398,45 @@ export default function EditProfile({ profile }: { profile: ProfilPerpus }) {
                                     value={data.kontak}
                                     onChange={(v: string) =>
                                         setData('kontak', v)
+                                    }
+                                />
+                            </Section>
+
+                            <Section title="Aturan Sirkulasi">
+                                <FormInput
+                                    label="Maks. Buku Dipinjam"
+                                    type="number"
+                                    icon={<Hash className="h-4 w-4" />}
+                                    value={data.maks_buku_pinjam}
+                                    onChange={(v: string) =>
+                                        setData('maks_buku_pinjam', Number(v))
+                                    }
+                                />
+                                <FormInput
+                                    label="Lama Pinjam (Hari)"
+                                    type="number"
+                                    icon={<Calendar className="h-4 w-4" />}
+                                    value={data.lama_pinjam_hari}
+                                    onChange={(v: string) =>
+                                        setData('lama_pinjam_hari', Number(v))
+                                    }
+                                />
+                                <FormInput
+                                    label="Maks. Perpanjangan"
+                                    type="number"
+                                    icon={<Hash className="h-4 w-4" />}
+                                    value={data.maks_perpanjangan}
+                                    onChange={(v: string) =>
+                                        setData('maks_perpanjangan', Number(v))
+                                    }
+                                />
+                                <FormInput
+                                    label="Denda per Hari (Rp)"
+                                    type="number"
+                                    icon={<Hash className="h-4 w-4" />}
+                                    value={data.denda_per_hari}
+                                    onChange={(v: string) =>
+                                        setData('denda_per_hari', Number(v))
                                     }
                                 />
                             </Section>

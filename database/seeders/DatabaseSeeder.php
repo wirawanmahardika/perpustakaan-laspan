@@ -153,5 +153,7 @@ class DatabaseSeeder extends Seeder
         foreach ($activities as $act) {
             ActivityLog::create($act);
         }
+
+        $this->call(LibraryCoreSeeder::class);
     }
 }

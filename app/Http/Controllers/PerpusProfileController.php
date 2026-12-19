@@ -53,6 +53,12 @@ class PerpusProfileController extends Controller
             'jumlah_penduduk' => 'required|integer|min:0',
             'jarak_ke_kabkota' => 'required|numeric|min:0',
             'mata_pencaharian_utama' => 'required|array',
+
+            // Aturan Sirkulasi Perpustakaan (opsional agar kompatibel dengan form/test lama)
+            'maks_buku_pinjam' => 'nullable|integer|min:1|max:20',
+            'lama_pinjam_hari' => 'nullable|integer|min:1|max:90',
+            'maks_perpanjangan' => 'nullable|integer|min:0|max:10',
+            'denda_per_hari' => 'nullable|integer|min:0|max:100000',
         ]);
 
         // 2. Ambil instance model menggunakan pola Singleton

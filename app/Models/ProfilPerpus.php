@@ -32,6 +32,10 @@ class ProfilPerpus extends Model
         'jumlah_penduduk',
         'jarak_ke_kabkota',
         'mata_pencaharian_utama',
+        'maks_buku_pinjam',
+        'lama_pinjam_hari',
+        'maks_perpanjangan',
+        'denda_per_hari',
     ];
 
     /**
@@ -46,6 +50,10 @@ class ProfilPerpus extends Model
         'luas_wilayah' => 'float',
         'jarak_ke_kabkota' => 'float',
         'jumlah_penduduk' => 'integer',
+        'maks_buku_pinjam' => 'integer',
+        'lama_pinjam_hari' => 'integer',
+        'maks_perpanjangan' => 'integer',
+        'denda_per_hari' => 'integer',
     ];
 
     /**
@@ -75,6 +83,10 @@ class ProfilPerpus extends Model
                     'website' => '',
                 ],
                 'mata_pencaharian_utama' => [],
+                'maks_buku_pinjam' => 3,
+                'lama_pinjam_hari' => 7,
+                'maks_perpanjangan' => 1,
+                'denda_per_hari' => 1000,
             ]
         );
     }

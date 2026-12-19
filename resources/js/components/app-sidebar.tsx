@@ -1,5 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    ArrowLeftRight,
+    BookOpen,
     CalendarDays,
     ChartAreaIcon,
     FileArchive,
@@ -7,6 +9,7 @@ import {
     LayoutDashboard,
     Library,
     User,
+    Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -22,58 +25,68 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard, kegiatan, profileEdit, users } from '@/routes/admin';
-import { index } from '@/routes/documents';
-import { index as StatsIndex } from '@/routes/stats/index';
+import { index as booksIndex } from '@/routes/books';
+import { index as borrowingsIndex } from '@/routes/borrowings';
+import { index as documentsIndex } from '@/routes/documents';
+import { index as membersIndex } from '@/routes/members';
+import { index as statsIndex } from '@/routes/stats/index';
 import { create as sertifikatCreate } from '@/routes/users/sertifikat';
 import type { NavItem } from '@/types';
 
-const footerNavItems: NavItem[] = [
-    // {
-    //     title: 'Repository',
-    //     href: 'https://github.com/laravel/react-starter-kit',
-    //     icon: FolderGit2,
-    // },
-    // {
-    //     title: 'Documentation',
-    //     href: 'https://laravel.com/docs/starter-kits#react',
-    //     icon: BookOpen,
-    // },
-];
+const footerNavItems: NavItem[] = [];
 
 export function AppSidebar() {
     const { auth } = usePage().props;
     const isAdmin = auth.user?.role === 'admin';
 
-    const mainNavItems: NavItem[] = [
+    const coreNavItems: NavItem[] = [
         {
             title: 'Dashboard',
             href: dashboard(),
             icon: LayoutDashboard,
         },
         {
-            title: 'Stats',
-            href: StatsIndex(),
-            icon: ChartAreaIcon,
+            title: 'Sirkulasi',
+            href: borrowingsIndex(),
+            icon: ArrowLeftRight,
         },
+        {
+            title: 'Katalog Buku',
+            href: booksIndex(),
+            icon: BookOpen,
+        },
+        {
+            title: 'Anggota',
+            href: membersIndex(),
+            icon: Users,
+        },
+    ];
+
+    const sideNavItems: NavItem[] = [
         {
             title: 'Kegiatan',
             href: kegiatan(),
             icon: CalendarDays,
         },
+        {
+            title: 'Dokumen',
+            href: documentsIndex(),
+            icon: FileArchive,
+        },
+        {
+            title: 'Statistik Tahunan',
+            href: statsIndex(),
+            icon: ChartAreaIcon,
+        },
         ...(isAdmin
             ? [
                   {
-                      title: 'Info Perpus',
+                      title: 'Profil & Aturan',
                       href: profileEdit(),
                       icon: Library,
                   },
               ]
             : []),
-        {
-            title: 'Documents',
-            href: index(),
-            icon: FileArchive,
-        },
         ...(isAdmin
             ? [
                   {
@@ -107,8 +120,9 @@ export function AppSidebar() {
                 </SidebarMenu>
             </SidebarHeader>
 
-            <SidebarContent>
-                <NavMain items={mainNavItems} />
+            <SidebarContent className="gap-4">
+                <NavMain label="Layanan Utama" items={coreNavItems} />
+                <NavMain label="Publikasi & Akreditasi" items={sideNavItems} />
             </SidebarContent>
 
             <SidebarFooter>

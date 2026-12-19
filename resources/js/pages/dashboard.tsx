@@ -1,15 +1,20 @@
 import { Head, Link } from '@inertiajs/react';
 import {
-    Calendar,
-    FileText,
-    BookOpen,
-    ArrowUpRight,
-    ChevronRight,
     AlertTriangle,
-    Users,
-    TrendingUp,
+    ArrowLeftRight,
+    ArrowUpRight,
+    Banknote,
+    BookOpen,
+    Calendar,
+    ChevronRight,
+    FileText,
     Library,
+    Users,
 } from 'lucide-react';
+import { index as booksIndex } from '@/routes/books';
+import { index as borrowingsIndex } from '@/routes/borrowings';
+import { index as membersIndex } from '@/routes/members';
+import type { StatusPeminjaman } from '@/types/my-type/library';
 
 interface Activity {
     id: number;
@@ -18,227 +23,304 @@ interface Activity {
     tipe: string;
 }
 
+interface RecentBorrowing {
+    id: number;
+    kode_transaksi: string;
+    nama_anggota: string;
+    judul_buku: string;
+    tanggal_jatuh_tempo: string;
+    status: StatusPeminjaman;
+}
+
 interface DashboardProps {
     stats: {
+        total_judul: number;
+        total_eksemplar: number;
+        eksemplar_tersedia: number;
+        total_anggota_aktif: number;
+        sedang_dipinjam: number;
+        terlambat: number;
+        jatuh_tempo_hari_ini: number;
+        denda_belum_lunas: number;
         total_kegiatan: number;
         total_dokumen: number;
         total_koleksi: number;
-        total_pengunjung: number; // Dari yearly_stats terbaru
-        total_anggota: number; // Dari yearly_stats terbaru
-        koleksi_digital: number; // Dari yearly_stats terbaru
-        doc_by_category: {
-            koleksi: number;
-            sarpras: number;
-            layanan: number;
-            tenaga: number;
-            penyelenggaraan: number;
-            pengelolaan: number;
-            dampak: number;
-        };
+        total_pengunjung: number;
+        total_anggota: number;
+        koleksi_digital: number;
+        doc_by_category: Record<string, number>;
     };
+    recent_borrowings: RecentBorrowing[];
     activities: Activity[];
     profile_status: boolean;
 }
 
+const STATUS_BADGE: Record<StatusPeminjaman, string> = {
+    dipinjam:
+        'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300',
+    terlambat: 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300',
+    kembali:
+        'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+    hilang: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200',
+};
+
 export default function Dashboard({
     stats,
+    recent_borrowings,
     activities,
     profile_status,
 }: DashboardProps) {
-    // Statistik Utama yang disesuaikan dengan yearly_stats dan activity_logs
-    const mainStats = [
+    const coreStats = [
         {
-            label: 'Total Koleksi',
-            value: stats.total_koleksi,
-            icon: Library,
-            color: 'text-purple-600',
-            bg: 'bg-purple-50 dark:bg-purple-500/10',
-        },
-        {
-            label: 'Jumlah Pengunjung',
-            value: stats.total_pengunjung,
-            icon: Users,
-            color: 'text-blue-600',
+            label: 'Koleksi Buku',
+            value: stats.total_judul,
+            sub: `${stats.eksemplar_tersedia}/${stats.total_eksemplar} eksemplar tersedia`,
+            icon: BookOpen,
+            color: 'text-blue-600 dark:text-blue-400',
             bg: 'bg-blue-50 dark:bg-blue-500/10',
+            href: booksIndex.url(),
         },
         {
-            label: 'Bukti Fisik (Dokumen)',
-            value: stats.total_dokumen,
-            icon: FileText,
-            color: 'text-emerald-600',
+            label: 'Anggota Aktif',
+            value: stats.total_anggota_aktif,
+            sub: 'Pemustaka terdaftar',
+            icon: Users,
+            color: 'text-emerald-600 dark:text-emerald-400',
             bg: 'bg-emerald-50 dark:bg-emerald-500/10',
+            href: membersIndex.url(),
+        },
+        {
+            label: 'Sedang Dipinjam',
+            value: stats.sedang_dipinjam,
+            sub: `${stats.jatuh_tempo_hari_ini} jatuh tempo hari ini`,
+            icon: ArrowLeftRight,
+            color: 'text-indigo-600 dark:text-indigo-400',
+            bg: 'bg-indigo-50 dark:bg-indigo-500/10',
+            href: borrowingsIndex.url(),
+        },
+        {
+            label: 'Terlambat',
+            value: stats.terlambat,
+            sub:
+                stats.denda_belum_lunas > 0
+                    ? `Denda Rp${stats.denda_belum_lunas.toLocaleString('id-ID')}`
+                    : 'Tidak ada tunggakan denda',
+            icon: stats.terlambat > 0 ? AlertTriangle : Banknote,
+            color:
+                stats.terlambat > 0
+                    ? 'text-red-600 dark:text-red-400'
+                    : 'text-slate-600 dark:text-slate-400',
+            bg:
+                stats.terlambat > 0
+                    ? 'bg-red-50 dark:bg-red-500/10'
+                    : 'bg-slate-100 dark:bg-slate-800',
+            href: borrowingsIndex.url({ query: { status: 'terlambat' } }),
         },
     ];
 
     return (
         <>
-            <Head title="Dashboard Akreditasi" />
+            <Head title="Dashboard Perpustakaan" />
 
             <div className="flex flex-col gap-6 p-4 md:p-8">
-                {/* Header & Profil Alert */}
+                {/* Header */}
                 <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
-                        <h1 className="text-2xl font-[1000] tracking-tighter uppercase">
-                            Overview Akreditasi
+                        <h1 className="text-2xl font-black tracking-tight text-foreground">
+                            Dashboard Layanan Perpustakaan
                         </h1>
-                        <p className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">
-                            Statistik & Log Instrumen Penilaian 2025
+                        <p className="text-sm text-muted-foreground">
+                            Ringkasan operasional katalog, keanggotaan, dan
+                            sirkulasi peminjaman buku.
                         </p>
                     </div>
-
-                    {!profile_status && (
+                    <div className="flex flex-wrap gap-2">
                         <Link
-                            href="/profile"
-                            className="flex animate-pulse items-center gap-2 rounded-xl border border-destructive/20 bg-destructive/5 px-4 py-2 text-destructive transition-colors hover:bg-destructive/10"
+                            href={borrowingsIndex.url()}
+                            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-xs hover:brightness-110"
                         >
-                            <AlertTriangle className="h-4 w-4" />
-                            <span className="text-[10px] font-black uppercase">
-                                Identitas Belum Lengkap!
-                            </span>
+                            <ArrowLeftRight className="h-4 w-4" />
+                            Buka Sirkulasi
                         </Link>
-                    )}
-                </div>
-
-                {/* Section 1: Main Stats Grid */}
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                    {mainStats.map((stat, i) => (
-                        <div
-                            key={i}
-                            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:border-primary/50"
+                        <Link
+                            href={booksIndex.url()}
+                            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-xs font-bold text-foreground hover:bg-muted"
                         >
-                            <div
-                                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${stat.bg} ${stat.color}`}
-                            >
-                                <stat.icon className="h-6 w-6" />
-                            </div>
-                            <div>
-                                <p className="text-[9px] font-black tracking-widest text-muted-foreground uppercase">
-                                    {stat.label}
-                                </p>
-                                <p className="text-2xl font-black tracking-tighter">
-                                    {stat.value.toLocaleString('id-ID')}
-                                </p>
-                            </div>
-                        </div>
-                    ))}
+                            <Library className="h-4 w-4" />
+                            Kelola Katalog
+                        </Link>
+                    </div>
                 </div>
 
-                {/* Section 2: Secondary Stats & Activities */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                    {/* Log Kegiatan (activity_logs) */}
-                    <div className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm lg:col-span-8">
-                        <div className="flex items-center justify-between border-b border-border bg-muted/20 p-5">
-                            <div className="flex items-center gap-3">
-                                <TrendingUp className="h-5 w-5 text-primary" />
-                                <h2 className="text-sm font-black tracking-tight uppercase">
-                                    Aktivitas Terkini
-                                </h2>
-                            </div>
+                {!profile_status && (
+                    <div className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
+                        <AlertTriangle className="h-5 w-5 shrink-0" />
+                        <p>
+                            Profil perpustakaan (nama & NPP) belum lengkap.{' '}
                             <Link
-                                href="/kegiatan"
-                                className="group flex items-center gap-1 text-[10px] font-black text-primary uppercase"
+                                href="/profile/edit"
+                                className="font-bold underline"
                             >
-                                Lihat Semua <ArrowUpRight className="h-3 w-3" />
+                                Lengkapi sekarang
+                            </Link>
+                            .
+                        </p>
+                    </div>
+                )}
+
+                {/* Metrik Inti */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {coreStats.map((item) => {
+                        const Icon = item.icon;
+
+                        return (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                className="group rounded-2xl border border-border bg-card p-5 shadow-xs transition hover:border-primary/40 hover:shadow-md"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <span
+                                        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${item.bg} ${item.color}`}
+                                    >
+                                        <Icon className="h-5 w-5" />
+                                    </span>
+                                    <ArrowUpRight className="h-4 w-4 text-muted-foreground transition group-hover:text-primary" />
+                                </div>
+                                <p className="mt-4 text-3xl font-black text-foreground">
+                                    {item.value}
+                                </p>
+                                <p className="mt-1 text-xs font-bold text-muted-foreground uppercase">
+                                    {item.label}
+                                </p>
+                                <p className="mt-1 text-xs text-muted-foreground">
+                                    {item.sub}
+                                </p>
+                            </Link>
+                        );
+                    })}
+                </div>
+
+                {/* Transaksi Terbaru & Fitur Pendukung */}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    {/* Peminjaman Terbaru */}
+                    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs lg:col-span-2">
+                        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+                            <h2 className="font-bold text-foreground">
+                                Transaksi Sirkulasi Terbaru
+                            </h2>
+                            <Link
+                                href={borrowingsIndex.url()}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                            >
+                                Lihat Semua
+                                <ChevronRight className="h-3.5 w-3.5" />
                             </Link>
                         </div>
 
                         <div className="divide-y divide-border">
-                            {activities.length > 0 ? (
-                                activities.map((item) => (
+                            {recent_borrowings.length === 0 ? (
+                                <p className="p-8 text-center text-sm text-muted-foreground">
+                                    Belum ada transaksi peminjaman tercatat.
+                                </p>
+                            ) : (
+                                recent_borrowings.map((item) => (
                                     <div
                                         key={item.id}
-                                        className="group flex items-center justify-between p-5 hover:bg-muted/30"
+                                        className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm"
                                     >
-                                        <div className="min-w-0 flex-1">
-                                            <div className="truncate text-sm font-bold tracking-tight text-card-foreground uppercase">
-                                                {item.nama_kegiatan}
-                                            </div>
-                                            <div className="mt-1 flex items-center gap-3 text-[9px] font-bold text-muted-foreground uppercase">
-                                                <span
-                                                    className={`rounded bg-primary/10 px-2 py-0.5 text-primary`}
-                                                >
-                                                    {item.tipe}
+                                        <div className="min-w-0">
+                                            <p className="truncate font-semibold text-foreground">
+                                                {item.judul_buku}
+                                            </p>
+                                            <p className="truncate text-xs text-muted-foreground">
+                                                {item.nama_anggota} ·{' '}
+                                                <span className="font-mono">
+                                                    {item.kode_transaksi}
                                                 </span>
-                                                <span>•</span>
-                                                <span className="flex items-center gap-1">
-                                                    <Calendar className="h-2.5 w-2.5" />{' '}
-                                                    {item.tanggal}
-                                                </span>
-                                            </div>
+                                            </p>
                                         </div>
-                                        <ChevronRight className="h-4 w-4 text-muted-foreground/30 transition-transform group-hover:translate-x-1" />
+                                        <div className="shrink-0 text-right">
+                                            <span
+                                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${STATUS_BADGE[item.status]}`}
+                                            >
+                                                {item.status}
+                                            </span>
+                                            <p className="mt-1 text-[11px] text-muted-foreground">
+                                                Tempo:{' '}
+                                                {item.tanggal_jatuh_tempo}
+                                            </p>
+                                        </div>
                                     </div>
                                 ))
-                            ) : (
-                                <div className="p-10 text-center text-[10px] font-bold text-muted-foreground uppercase">
-                                    Belum ada log kegiatan yang tercatat
-                                </div>
                             )}
                         </div>
                     </div>
 
-                    {/* Section 3: Summary Bukti Fisik (documents) */}
-                    <div className="space-y-6 lg:col-span-4">
-                        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-                            <h3 className="mb-4 text-[10px] font-black tracking-widest text-muted-foreground uppercase">
-                                Status Bukti Fisik
-                            </h3>
-                            <div className="space-y-3">
-                                <ProgressItem
-                                    label="Koleksi"
-                                    count={stats.doc_by_category?.koleksi || 0}
-                                />
-                                <ProgressItem
-                                    label="Sarpras"
-                                    count={stats.doc_by_category?.sarpras || 0}
-                                />
-                                <ProgressItem
-                                    label="Layanan"
-                                    count={stats.doc_by_category?.layanan || 0}
-                                />
-                                <ProgressItem
-                                    label="Tenaga"
-                                    count={stats.doc_by_category?.tenaga || 0}
-                                />
-                                <ProgressItem
-                                    label="Dampak"
-                                    count={stats.doc_by_category?.dampak || 0}
-                                />
-                                <ProgressItem
-                                    label="Tata Kelola"
-                                    count={
-                                        (stats.doc_by_category
-                                            ?.penyelenggaraan || 0) +
-                                        (stats.doc_by_category?.pengelolaan ||
-                                            0)
-                                    }
-                                />
+                    {/* Ringkasan Fitur Pendukung (Akreditasi & Publikasi) */}
+                    <div className="flex flex-col gap-4">
+                        <div className="rounded-2xl border border-border bg-card p-5 shadow-xs">
+                            <h2 className="mb-3 text-xs font-bold tracking-wider text-muted-foreground uppercase">
+                                Publikasi & Akreditasi
+                            </h2>
+                            <div className="grid grid-cols-2 gap-3">
+                                <Link
+                                    href="/kegiatan"
+                                    className="rounded-xl bg-muted/50 p-3 transition hover:bg-muted"
+                                >
+                                    <Calendar className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                                    <p className="mt-2 text-xl font-black text-foreground">
+                                        {stats.total_kegiatan}
+                                    </p>
+                                    <p className="text-[11px] text-muted-foreground">
+                                        Kegiatan
+                                    </p>
+                                </Link>
+                                <Link
+                                    href="/documents"
+                                    className="rounded-xl bg-muted/50 p-3 transition hover:bg-muted"
+                                >
+                                    <FileText className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                                    <p className="mt-2 text-xl font-black text-foreground">
+                                        {stats.total_dokumen}
+                                    </p>
+                                    <p className="text-[11px] text-muted-foreground">
+                                        Dokumen
+                                    </p>
+                                </Link>
                             </div>
-                            <Link
-                                href="/documents"
-                                className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-muted py-3 text-[10px] font-black uppercase transition-all hover:bg-primary hover:text-white"
-                            >
-                                <FileText className="h-3 w-3" /> Lengkapi
-                                Dokumen
-                            </Link>
                         </div>
 
-                        {/* Quick Shortcuts */}
-                        <div className="grid grid-cols-1 gap-3">
-                            <ShortcutLink
-                                href="/stats"
-                                title="Data Koleksi"
-                                sub="Yearly Stats"
-                                icon={<BookOpen className="h-4 w-4" />}
-                                color="bg-purple-500"
-                            />
-                            <ShortcutLink
-                                href="/users"
-                                title="Tenaga Perpus"
-                                sub="Manajemen SDM"
-                                icon={<Users className="h-4 w-4" />}
-                                color="bg-blue-500"
-                            />
+                        <div className="rounded-2xl border border-border bg-card p-5 shadow-xs">
+                            <div className="mb-3 flex items-center justify-between">
+                                <h2 className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
+                                    Kegiatan Terbaru
+                                </h2>
+                                <Link
+                                    href="/kegiatan"
+                                    className="text-xs font-semibold text-primary hover:underline"
+                                >
+                                    Kelola
+                                </Link>
+                            </div>
+                            <div className="space-y-3">
+                                {activities.length === 0 ? (
+                                    <p className="text-xs text-muted-foreground">
+                                        Belum ada kegiatan.
+                                    </p>
+                                ) : (
+                                    activities.slice(0, 4).map((act) => (
+                                        <div key={act.id} className="text-xs">
+                                            <p className="line-clamp-1 font-semibold text-foreground">
+                                                {act.nama_kegiatan}
+                                            </p>
+                                            <p className="text-muted-foreground">
+                                                {act.tanggal} · {act.tipe}
+                                            </p>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -246,50 +328,3 @@ export default function Dashboard({
         </>
     );
 }
-
-// Sub-komponen untuk visualisasi progress per kategori dokumen
-function ProgressItem({ label, count }: { label: string; count: number }) {
-    return (
-        <div className="space-y-1">
-            <div className="flex justify-between text-[10px] font-black uppercase">
-                <span className="text-muted-foreground">{label}</span>
-                <span>{count} File</span>
-            </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                    className="h-full bg-primary transition-all"
-                    style={{ width: `${Math.min((count / 10) * 100, 100)}%` }}
-                />
-            </div>
-        </div>
-    );
-}
-
-function ShortcutLink({ href, title, sub, icon, color }: any) {
-    return (
-        <Link
-            href={href}
-            className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:bg-muted/50"
-        >
-            <div
-                className={`flex h-10 w-10 items-center justify-center rounded-xl text-white ${color} shadow-lg shadow-current/20`}
-            >
-                {icon}
-            </div>
-            <div>
-                <h4 className="text-[11px] font-black tracking-tight uppercase">
-                    {title}
-                </h4>
-                <p className="text-[9px] font-bold text-muted-foreground uppercase">
-                    {sub}
-                </p>
-            </div>
-            <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
-        </Link>
-    );
-}
-
-Dashboard.layout = (page: React.ReactNode) => ({
-    breadcrumbs: [{ title: 'Dashboard', href: '/dashboard' }],
-    children: page,
-});

@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -23,6 +23,7 @@ import {
     ArrowRight,
     BookOpen,
     Library,
+    Search,
     TrendingUp,
 } from 'lucide-react';
 import React, { useState } from 'react';
@@ -32,15 +33,25 @@ import { SeoHead } from '@/components/my-components/seo-head';
 import { StatBox } from '@/components/my-components/stat-box';
 import { PublicNavbar } from '@/components/public-navbar';
 import { formatHumanDate } from '@/lib/utils';
+import { catalog } from '@/routes/public';
+import { show as catalogShow } from '@/routes/public/catalog';
 import type { User } from '@/types';
 import type { Document } from '@/types/my-type/document';
 import type { Kegiatan } from '@/types/my-type/kegiatan';
+import type { Book } from '@/types/my-type/library';
 import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
 import type { SeoMeta } from '@/types/my-type/seo';
 import type { Stat } from '@/types/my-type/stat';
 
 interface Props {
     profile: ProfilPerpus;
+    latest_books?: Book[];
+    library_summary?: {
+        total_judul: number;
+        total_eksemplar: number;
+        eksemplar_tersedia: number;
+        total_anggota_aktif: number;
+    };
     activities: Kegiatan[];
     latest_stats?: Stat;
     documents: Document[];
@@ -50,6 +61,8 @@ interface Props {
 
 const Welcome: React.FC<Props> = ({
     profile,
+    latest_books = [],
+    library_summary,
     activities,
     latest_stats,
     documents,
@@ -57,6 +70,16 @@ const Welcome: React.FC<Props> = ({
     seo,
 }) => {
     const [selectedDoc, setSelectedDoc] = useState<any>(null);
+    const [catalogSearch, setCatalogSearch] = useState('');
+
+    const handleCatalogSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+        router.get(
+            catalog.url({
+                query: { search: catalogSearch.trim() || undefined },
+            }),
+        );
+    };
 
     const containerVariants: Variants = {
         hidden: { opacity: 0 },
@@ -128,14 +151,150 @@ const Welcome: React.FC<Props> = ({
                         className="mx-auto max-w-2xl text-sm leading-relaxed font-medium text-slate-500 dark:text-slate-400"
                     >
                         Pusat sumber informasi, literasi, dan kegiatan
-                        masyarakat desa. Terus berkomitmen untuk meningkatkan
-                        indeks literasi masyarakat melalui keberagaman koleksi
-                        dan layanan.
+                        masyarakat desa. Cari ketersediaan buku di katalog OPAC
+                        kami secara langsung.
                     </motion.p>
+
+                    {/* OPAC Search Bar */}
+                    <motion.form
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.25 }}
+                        onSubmit={handleCatalogSearch}
+                        className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-200/40 sm:flex-row dark:border-slate-700 dark:bg-slate-950 dark:shadow-none"
+                    >
+                        <div className="relative flex-1">
+                            <Search className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <input
+                                type="text"
+                                value={catalogSearch}
+                                onChange={(e) =>
+                                    setCatalogSearch(e.target.value)
+                                }
+                                placeholder="Cari judul buku, penulis, ISBN, atau DDC..."
+                                className="h-12 w-full rounded-xl bg-transparent pr-4 pl-11 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white"
+                            />
+                        </div>
+                        <button
+                            type="submit"
+                            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-xs font-black tracking-widest text-white uppercase transition hover:bg-blue-700"
+                        >
+                            Cari Koleksi
+                            <ArrowRight size={14} />
+                        </button>
+                    </motion.form>
+
+                    {library_summary && (
+                        <div className="mx-auto mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            <span>
+                                <strong className="text-slate-900 dark:text-white">
+                                    {library_summary.total_judul}
+                                </strong>{' '}
+                                Judul Buku
+                            </span>
+                            <span>
+                                <strong className="text-emerald-600 dark:text-emerald-400">
+                                    {library_summary.eksemplar_tersedia}
+                                </strong>{' '}
+                                Eksemplar Tersedia
+                            </span>
+                            <span>
+                                <strong className="text-slate-900 dark:text-white">
+                                    {library_summary.total_anggota_aktif}
+                                </strong>{' '}
+                                Anggota Aktif
+                            </span>
+                        </div>
+                    )}
                 </div>
             </header>
 
             <main className="mx-auto max-w-7xl space-y-24 px-6 py-16">
+                {/* Koleksi Buku Terbaru (OPAC Highlight) */}
+                {latest_books.length > 0 && (
+                    <motion.section
+                        variants={containerVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: '-100px' }}
+                    >
+                        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-slate-200/60 pb-4 dark:border-slate-800/60">
+                            <div>
+                                <h2 className="flex items-center gap-3 text-base font-black tracking-tight text-slate-900 uppercase dark:text-white">
+                                    <BookOpen
+                                        size={20}
+                                        className="text-blue-600"
+                                    />{' '}
+                                    Koleksi Buku Terbaru
+                                </h2>
+                                <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                                    Telusuri ketersediaan koleksi langsung di
+                                    rak perpustakaan
+                                </p>
+                            </div>
+                            <Link
+                                href={catalog.url()}
+                                className="inline-flex items-center gap-1.5 text-xs font-black tracking-wider text-blue-600 uppercase hover:underline dark:text-blue-400"
+                            >
+                                Lihat Semua Katalog
+                                <ArrowRight size={14} />
+                            </Link>
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                            {latest_books.map((book) => {
+                                const avail = book.tersedia_eksemplar ?? 0;
+
+                                return (
+                                    <Link
+                                        key={book.id}
+                                        href={catalogShow.url(book.id)}
+                                        className="group flex gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+                                    >
+                                        {book.cover_url ? (
+                                            <img
+                                                src={book.cover_url}
+                                                alt={book.judul}
+                                                className="aspect-3/4 w-20 shrink-0 rounded-xl object-cover"
+                                            />
+                                        ) : (
+                                            <div className="flex aspect-3/4 w-20 shrink-0 flex-col items-center justify-center rounded-xl bg-linear-to-br from-blue-50 to-slate-100 text-blue-600 dark:from-blue-950/50 dark:to-slate-800 dark:text-blue-400">
+                                                <BookOpen className="h-6 w-6" />
+                                                <span className="mt-1 text-[9px] font-bold">
+                                                    {book.kode_ddc ?? 'BUKU'}
+                                                </span>
+                                            </div>
+                                        )}
+                                        <div className="flex min-w-0 flex-1 flex-col">
+                                            <span className="text-[10px] font-bold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+                                                {book.category?.nama ??
+                                                    book.jenis_koleksi}
+                                            </span>
+                                            <h3 className="mt-1 line-clamp-2 text-sm font-black text-slate-900 group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                                                {book.judul}
+                                            </h3>
+                                            <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                                                {book.penulis}
+                                            </p>
+                                            <span
+                                                className={`mt-auto pt-2 text-[11px] font-bold ${
+                                                    avail > 0
+                                                        ? 'text-emerald-600 dark:text-emerald-400'
+                                                        : 'text-amber-600 dark:text-amber-400'
+                                                }`}
+                                            >
+                                                {avail > 0
+                                                    ? `Tersedia (${avail})`
+                                                    : 'Sedang Dipinjam'}
+                                            </span>
+                                        </div>
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </motion.section>
+                )}
+
                 {/* Stats Bar */}
                 <motion.section
                     variants={containerVariants}

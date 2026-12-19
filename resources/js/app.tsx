@@ -17,6 +17,8 @@ createInertiaApp({
                 'welcome',
                 'aktivitas',
                 'kegiatan/read-artikel',
+                'katalog/index',
+                'katalog/show',
                 'tentang',
                 'kontak',
             ].includes(name):

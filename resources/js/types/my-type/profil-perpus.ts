@@ -28,6 +28,12 @@ export interface ProfilPerpus {
     jarak_ke_kabkota?: number;
     mata_pencaharian_utama?: string[]; // Di-cast sebagai array di Laravel
 
+    // Aturan Sirkulasi
+    maks_buku_pinjam?: number;
+    lama_pinjam_hari?: number;
+    maks_perpanjangan?: number;
+    denda_per_hari?: number;
+
     created_at?: string;
     updated_at?: string;
 }

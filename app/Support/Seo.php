@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\ActivityLog;
+use App\Models\Book;
 use App\Models\ProfilPerpus;
 use Illuminate\Support\Str;
 
@@ -68,7 +69,7 @@ class Seo
                     'inLanguage' => 'id-ID',
                     'potentialAction' => [
                         '@type' => 'SearchAction',
-                        'target' => route('aktivitas').'?search={search_term_string}',
+                        'target' => route('public.catalog').'?search={search_term_string}',
                         'query-input' => 'required name=search_term_string',
                     ],
                 ],
@@ -224,6 +225,74 @@ class Seo
                     ['name' => 'Beranda', 'url' => route('home')],
                     ['name' => 'Kegiatan', 'url' => route('aktivitas')],
                     ['name' => $activity->nama_kegiatan, 'url' => $canonical],
+                ]),
+            ],
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function forCatalog(ProfilPerpus $profile, bool $isFiltered = false): array
+    {
+        $siteName = self::siteName($profile);
+
+        return self::make(
+            title: "Katalog Buku (OPAC) - {$siteName}",
+            description: "Telusuri koleksi buku, penulis, ISBN, klasifikasi DDC, dan cek ketersediaan eksemplar secara langsung di {$siteName}.",
+            canonical: route('public.catalog'),
+            profile: $profile,
+            robots: $isFiltered ? 'noindex, follow' : 'index, follow',
+            jsonLd: [
+                self::breadcrumbSchema([
+                    ['name' => 'Beranda', 'url' => route('home')],
+                    ['name' => 'Katalog Buku', 'url' => route('public.catalog')],
+                ]),
+            ],
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function forBook(Book $book, ProfilPerpus $profile): array
+    {
+        $siteName = self::siteName($profile);
+        $canonical = route('public.catalog.show', ['book' => $book->id]);
+        $description = self::cleanText(
+            $book->deskripsi ?: "Detail koleksi buku {$book->judul} karya {$book->penulis} di {$siteName}.",
+            160
+        );
+
+        $bookSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'Book',
+            'name' => $book->judul,
+            'author' => [
+                '@type' => 'Person',
+                'name' => $book->penulis,
+            ],
+            'isbn' => $book->isbn ?: null,
+            'publisher' => $book->penerbit ? [
+                '@type' => 'Organization',
+                'name' => $book->penerbit,
+            ] : null,
+            'datePublished' => $book->tahun_terbit ? (string) $book->tahun_terbit : null,
+            'image' => $book->cover_url ? url($book->cover_url) : url('/og-perpustakaan.png'),
+        ], fn (mixed $value) => $value !== null && $value !== '');
+
+        return self::make(
+            title: "{$book->judul} - Katalog {$siteName}",
+            description: $description,
+            canonical: $canonical,
+            profile: $profile,
+            image: $book->cover_url ? url($book->cover_url) : null,
+            jsonLd: [
+                $bookSchema,
+                self::breadcrumbSchema([
+                    ['name' => 'Beranda', 'url' => route('home')],
+                    ['name' => 'Katalog Buku', 'url' => route('public.catalog')],
+                    ['name' => $book->judul, 'url' => $canonical],
                 ]),
             ],
         );

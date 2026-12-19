@@ -1,12 +1,15 @@
-import { Head, useForm } from '@inertiajs/react';
+import { Head, router, useForm } from '@inertiajs/react';
 import {
     BarChart3,
     TrendingUp,
     Users,
     BookOpen,
+    RefreshCw,
     Save,
     FileText,
 } from 'lucide-react';
+import { toast } from 'sonner';
+import { sync as syncStats } from '@/routes/stats';
 
 export default function StatsIndex({ stats }: { stats: any[] }) {
     // 1. Inisialisasi data sesuai skema database yang diperbarui
@@ -29,17 +32,41 @@ export default function StatsIndex({ stats }: { stats: any[] }) {
         post('/stats');
     };
 
+    const handleSync = () => {
+        router.post(
+            syncStats.url(),
+            { tahun: data.tahun },
+            {
+                preserveScroll: true,
+                onSuccess: () =>
+                    toast.success(
+                        `Statistik tahun ${data.tahun} disinkronkan dari data operasional.`,
+                    ),
+            },
+        );
+    };
+
     return (
         <>
             <Head title="Statistik Tahunan Perpustakaan" />
             <div className="space-y-8 p-8">
-                <div>
-                    <h1 className="text-2xl font-[1000] tracking-tighter uppercase">
-                        Statistik Perkembangan
-                    </h1>
-                    <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
-                        Data Pertumbuhan Perpustakaan 3 Tahun Terakhir
-                    </p>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h1 className="text-2xl font-[1000] tracking-tighter uppercase">
+                            Statistik Perkembangan
+                        </h1>
+                        <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
+                            Data Pertumbuhan Perpustakaan 3 Tahun Terakhir
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={handleSync}
+                        className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-bold text-foreground shadow-xs transition hover:bg-muted"
+                    >
+                        <RefreshCw className="h-4 w-4 text-primary" />
+                        Sinkronkan Tahun {data.tahun}
+                    </button>
                 </div>
 
                 {/* Grid Ringkasan dengan Indikator Keberagaman */}

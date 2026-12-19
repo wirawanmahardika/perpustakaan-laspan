@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     Menu,
     X,
+    BookOpen,
     Info,
     Calendar,
     FileText,
@@ -27,6 +28,7 @@ export const PublicNavbar: React.FC = () => {
 
     const navItems: NavItem[] = [
         { title: 'Beranda', href: '/', icon: LayoutGrid },
+        { title: 'Katalog', href: '/katalog', icon: BookOpen },
         { title: 'Tentang', href: '/about', icon: Info },
         { title: 'Kegiatan', href: '/activities', icon: Calendar },
         { title: 'Dokumen', href: '/dokumen', icon: FileText },

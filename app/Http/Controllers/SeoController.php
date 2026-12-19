@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Models\Book;
 use App\Models\Document;
 use App\Models\ProfilPerpus;
 use Illuminate\Http\Response;
@@ -21,6 +22,12 @@ class SeoController extends Controller
                 'lastmod' => $this->formatDate($latestActivityUpdatedAt ?? $profileUpdatedAt),
                 'changefreq' => 'weekly',
                 'priority' => '1.0',
+            ],
+            [
+                'loc' => route('public.catalog'),
+                'lastmod' => $this->formatDate(Book::query()->max('updated_at') ?? $profileUpdatedAt),
+                'changefreq' => 'daily',
+                'priority' => '0.9',
             ],
             [
                 'loc' => route('public.about'),
@@ -94,6 +101,10 @@ class SeoController extends Controller
             'Allow: /',
             'Allow: /kegiatan/*/read/artikel',
             'Disallow: /dashboard',
+            'Disallow: /buku',
+            'Disallow: /kategori',
+            'Disallow: /anggota',
+            'Disallow: /sirkulasi',
             'Disallow: /users',
             'Disallow: /profile',
             'Disallow: /kegiatan',

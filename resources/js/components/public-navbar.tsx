@@ -42,7 +42,10 @@ export const PublicNavbar: React.FC = () => {
     };
 
     return (
-        <nav className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl dark:border-slate-800/40 dark:bg-slate-950/80">
+        <nav
+            aria-label="Navigasi utama"
+            className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl dark:border-slate-800/40 dark:bg-slate-950/80"
+        >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
@@ -50,7 +53,7 @@ export const PublicNavbar: React.FC = () => {
                         <Link href="/" className="flex items-center gap-2">
                             <img
                                 src="/logo-noname.png"
-                                alt="logo"
+                                alt={`Logo ${String(props.name || 'Perpustakaan')}`}
                                 className="w-10"
                             />
                             {/* <BookOpen size={18} /> */}
@@ -110,6 +113,13 @@ export const PublicNavbar: React.FC = () => {
                     {/* Tombol Menu Mobile */}
                     <div className="flex md:hidden">
                         <button
+                            type="button"
+                            aria-label={
+                                isOpen
+                                    ? 'Tutup menu navigasi'
+                                    : 'Buka menu navigasi'
+                            }
+                            aria-expanded={isOpen}
                             onClick={() => setIsOpen(!isOpen)}
                             className="inline-flex items-center justify-center rounded-xl p-2.5 text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none dark:text-slate-300 dark:hover:bg-slate-900"
                         >

@@ -1,8 +1,49 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
+<html lang="id" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
+        @php
+            $seoData = $seo ?? null;
+            $metaTitle = $seoData['title'] ?? config('app.name', 'Perpustakaan');
+            $metaDescription = $seoData['description'] ?? 'Portal resmi layanan informasi, koleksi, kegiatan literasi, dan dokumen publik perpustakaan.';
+            $metaCanonical = $seoData['canonical'] ?? url()->current();
+            $metaRobots = $seoData['robots'] ?? 'noindex, nofollow';
+            $metaType = $seoData['type'] ?? 'website';
+            $metaImage = $seoData['image'] ?? url('/apple-touch-icon.png');
+            $metaSiteName = $seoData['site_name'] ?? config('app.name', 'Perpustakaan');
+            $metaLocale = $seoData['locale'] ?? 'id_ID';
+            $jsonLdBlocks = $seoData['json_ld'] ?? [];
+        @endphp
+
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#2563eb">
+
+        <meta inertia="description" name="description" content="{{ $metaDescription }}">
+        <meta inertia="robots" name="robots" content="{{ $metaRobots }}">
+        <link inertia="canonical" rel="canonical" href="{{ $metaCanonical }}">
+
+        <meta inertia="og:type" property="og:type" content="{{ $metaType }}">
+        <meta inertia="og:locale" property="og:locale" content="{{ $metaLocale }}">
+        <meta inertia="og:site_name" property="og:site_name" content="{{ $metaSiteName }}">
+        <meta inertia="og:title" property="og:title" content="{{ $metaTitle }}">
+        <meta inertia="og:description" property="og:description" content="{{ $metaDescription }}">
+        <meta inertia="og:url" property="og:url" content="{{ $metaCanonical }}">
+        <meta inertia="og:image" property="og:image" content="{{ $metaImage }}">
+        @if (! empty($seoData['published_time']))
+            <meta inertia="article:published_time" property="article:published_time" content="{{ $seoData['published_time'] }}">
+        @endif
+        @if (! empty($seoData['modified_time']))
+            <meta inertia="article:modified_time" property="article:modified_time" content="{{ $seoData['modified_time'] }}">
+        @endif
+
+        <meta inertia="twitter:card" name="twitter:card" content="summary">
+        <meta inertia="twitter:title" name="twitter:title" content="{{ $metaTitle }}">
+        <meta inertia="twitter:description" name="twitter:description" content="{{ $metaDescription }}">
+        <meta inertia="twitter:image" name="twitter:image" content="{{ $metaImage }}">
+
+        @foreach ($jsonLdBlocks as $schema)
+            <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+        @endforeach
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
@@ -30,7 +71,8 @@
             }
         </style>
 
-        <link rel="icon" href="/logo-noname.png" >
+        <link rel="icon" href="/favicon.ico" sizes="any">
+        <link rel="icon" href="/logo-noname.png" type="image/png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         @fonts
@@ -38,7 +80,7 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title inertia>{{ $metaTitle }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

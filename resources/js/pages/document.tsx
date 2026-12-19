@@ -1,5 +1,4 @@
-import { Head } from '@inertiajs/react';
-import type { Variants} from 'framer-motion';
+import type { Variants } from 'framer-motion';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     FileText,
@@ -18,8 +17,10 @@ import {
     TrendingUp,
 } from 'lucide-react';
 import React, { useState } from 'react';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { PublicNavbar } from '@/components/public-navbar';
 import type { Document } from '@/types/my-type/document';
+import type { SeoMeta } from '@/types/my-type/seo';
 
 export interface ProfilPerpus {
     id: number;
@@ -30,9 +31,14 @@ export interface ProfilPerpus {
 interface DocumentsProps {
     profile: ProfilPerpus | null;
     documents: Document[];
+    seo?: SeoMeta;
 }
 
-export default function Documents({ profile, documents = [] }: DocumentsProps) {
+export default function Documents({
+    profile,
+    documents = [],
+    seo,
+}: DocumentsProps) {
     const [selectedCategory, setSelectedCategory] = useState<string>('all');
     const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -118,7 +124,10 @@ export default function Documents({ profile, documents = [] }: DocumentsProps) {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Head title="Arsip Bukti Fisik & Dokumen - Portal Perpustakaan" />
+            <SeoHead
+                seo={seo}
+                fallbackTitle="Arsip Bukti Fisik & Dokumen - Portal Perpustakaan"
+            />
 
             <PublicNavbar />
 

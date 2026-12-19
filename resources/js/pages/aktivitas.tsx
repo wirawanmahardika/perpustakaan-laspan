@@ -1,5 +1,5 @@
-import { Head, Link, router } from '@inertiajs/react';
-import type { Variants} from 'framer-motion';
+import { Link, router } from '@inertiajs/react';
+import type { Variants } from 'framer-motion';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Search,
@@ -10,10 +10,12 @@ import {
     SlidersHorizontal,
 } from 'lucide-react';
 import React from 'react';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { PublicNavbar } from '@/components/public-navbar';
 import { formatHumanDate } from '@/lib/utils';
 import type { Kegiatan } from '@/types/my-type/kegiatan';
 import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { SeoMeta } from '@/types/my-type/seo';
 
 interface PaginationLink {
     url: string | null;
@@ -33,9 +35,10 @@ interface Props {
         search?: string;
         type?: string;
     };
+    seo?: SeoMeta;
 }
 
-const Index: React.FC<Props> = ({ profile, activities, filters }) => {
+const Index: React.FC<Props> = ({ profile, activities, filters, seo }) => {
     // Fungsi Handle Pencarian & Filter Sinkron Berbasis Inertia router
     const handleFilter = (key: string, value: string) => {
         router.get(
@@ -74,7 +77,10 @@ const Index: React.FC<Props> = ({ profile, activities, filters }) => {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Head title="Arsip Kronologi Kegiatan - Portal Perpustakaan" />
+            <SeoHead
+                seo={seo}
+                fallbackTitle="Arsip Kronologi Kegiatan - Portal Perpustakaan"
+            />
 
             {/* Integrasi Navigasi Utama Publik */}
             <PublicNavbar />

@@ -1,4 +1,3 @@
-import { Head } from '@inertiajs/react';
 import type { Variants } from 'framer-motion';
 import { motion } from 'framer-motion';
 import {
@@ -12,16 +11,19 @@ import {
     Lightbulb,
 } from 'lucide-react';
 import React from 'react';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { PublicNavbar } from '@/components/public-navbar';
 import type { User } from '@/types';
 import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { SeoMeta } from '@/types/my-type/seo';
 
 interface AboutProps {
     profile: ProfilPerpus | null;
     officers: User[];
+    seo?: SeoMeta;
 }
 
-const About: React.FC<AboutProps> = ({ profile, officers }) => {
+const About: React.FC<AboutProps> = ({ profile, officers, seo }) => {
     // Definisi Animasi dengan Tipe Explicit untuk Validasi TypeScript
     const containerVariants: Variants = {
         hidden: { opacity: 0 },
@@ -42,7 +44,10 @@ const About: React.FC<AboutProps> = ({ profile, officers }) => {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Head title="Tentang Kami - Portal Perpustakaan" />
+            <SeoHead
+                seo={seo}
+                fallbackTitle="Tentang Kami - Portal Perpustakaan"
+            />
 
             <PublicNavbar />
 

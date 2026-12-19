@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
+use App\Models\ProfilPerpus;
 use App\Support\HtmlSanitizer;
+use App\Support\Seo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 
@@ -21,10 +23,13 @@ class ActivityLogController extends Controller
     public function readArtikel(int $id)
     {
         $activity = ActivityLog::findOrFail($id);
+        $profile = ProfilPerpus::getSingleton();
+        $seo = Seo::forArticle($activity, $profile);
 
         return inertia('kegiatan/read-artikel', [
             'activity' => $activity,
-        ]);
+            'seo' => $seo,
+        ])->withViewData(['seo' => $seo]);
     }
 
     public function artikelEditor(int $id)

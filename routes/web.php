@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\PerpusProfileController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SertifikatUserController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\YearlyStatController;
@@ -16,6 +17,8 @@ Route::get('/activities', [PublicController::class, 'aktivitas'])->name('aktivit
 Route::get('/kontak', [PublicController::class, 'contact'])->name('public.contact');
 Route::get('/dokumen', [PublicController::class, 'documents'])->name('public.documents');
 Route::get('/kegiatan/{id}/read/artikel', [ActivityLogController::class, 'readArtikel'])->name('readArtikel');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');

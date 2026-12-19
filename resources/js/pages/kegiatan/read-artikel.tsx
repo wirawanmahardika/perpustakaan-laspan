@@ -1,19 +1,25 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Calendar, User, Tag, BookOpen } from 'lucide-react';
 import React from 'react';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { formatHumanDate } from '@/lib/utils';
 import type { Kegiatan } from '@/types/my-type/kegiatan';
+import type { SeoMeta } from '@/types/my-type/seo';
 
 interface Props {
     activity: Kegiatan;
+    seo?: SeoMeta;
 }
 
-const ReadArtikel: React.FC<Props> = ({ activity }) => {
+const ReadArtikel: React.FC<Props> = ({ activity, seo }) => {
     return (
         // SOLUSI: Tambahkan w-full dan overflow-x-hidden pada kontainer utama
         <div className="min-h-screen w-full overflow-x-hidden bg-white font-sans text-slate-900">
-            <Head title={`${activity.nama_kegiatan} - Detail Artikel`} />
+            <SeoHead
+                seo={seo}
+                fallbackTitle={`${activity.nama_kegiatan} - Detail Artikel`}
+            />
 
             {/* Progress Bar / Top Nav */}
             <nav className="sticky top-0 z-50 w-full border-b border-slate-100 bg-white/80 backdrop-blur-xl">

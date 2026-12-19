@@ -1,4 +1,4 @@
-import { Head, useForm } from '@inertiajs/react';
+import { useForm } from '@inertiajs/react';
 import type { Variants } from 'framer-motion';
 import { motion } from 'framer-motion';
 import {
@@ -13,14 +13,17 @@ import {
     HelpCircle,
 } from 'lucide-react';
 import React, { useState } from 'react';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { PublicNavbar } from '@/components/public-navbar';
 import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { SeoMeta } from '@/types/my-type/seo';
 
 interface ContactProps {
     profile: ProfilPerpus | null;
+    seo?: SeoMeta;
 }
 
-const Contact: React.FC<ContactProps> = ({ profile }) => {
+const Contact: React.FC<ContactProps> = ({ profile, seo }) => {
     const [isSubmitted, setIsSubmitted] = useState(false);
 
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -70,7 +73,10 @@ const Contact: React.FC<ContactProps> = ({ profile }) => {
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Head title="Hubungi Kami - Portal Perpustakaan" />
+            <SeoHead
+                seo={seo}
+                fallbackTitle="Hubungi Kami - Portal Perpustakaan"
+            />
 
             <PublicNavbar />
 

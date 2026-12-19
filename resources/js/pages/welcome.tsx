@@ -1,4 +1,4 @@
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import {
     Chart as ChartJS,
     CategoryScale,
@@ -28,6 +28,7 @@ import {
 import React, { useState } from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { LegendItem } from '@/components/my-components/legend-item';
+import { SeoHead } from '@/components/my-components/seo-head';
 import { StatBox } from '@/components/my-components/stat-box';
 import { PublicNavbar } from '@/components/public-navbar';
 import { formatHumanDate } from '@/lib/utils';
@@ -35,6 +36,7 @@ import type { User } from '@/types';
 import type { Document } from '@/types/my-type/document';
 import type { Kegiatan } from '@/types/my-type/kegiatan';
 import type { ProfilPerpus } from '@/types/my-type/profil-perpus';
+import type { SeoMeta } from '@/types/my-type/seo';
 import type { Stat } from '@/types/my-type/stat';
 
 interface Props {
@@ -43,6 +45,7 @@ interface Props {
     latest_stats?: Stat;
     documents: Document[];
     officers: User[];
+    seo?: SeoMeta;
 }
 
 const Welcome: React.FC<Props> = ({
@@ -51,6 +54,7 @@ const Welcome: React.FC<Props> = ({
     latest_stats,
     documents,
     officers,
+    seo,
 }) => {
     const [selectedDoc, setSelectedDoc] = useState<any>(null);
 
@@ -89,8 +93,9 @@ const Welcome: React.FC<Props> = ({
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
-            <Head
-                title={`Portal Resmi - ${profile?.nama_perpustakaan || 'Perpustakaan'}`}
+            <SeoHead
+                seo={seo}
+                fallbackTitle={`Portal Resmi - ${profile?.nama_perpustakaan || 'Perpustakaan'}`}
             />
 
             <PublicNavbar />

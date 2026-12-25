@@ -18,6 +18,7 @@ jobs:
                   username: ${{ secrets.VPS_USERNAME }}
                   key: ${{ secrets.VPS_SSH_KEY }}
                   port: ${{ secrets.VPS_PORT }}
+                  debug: true
                   script_stop: true
                   script: |
                       cd /var/www/perpustakaan

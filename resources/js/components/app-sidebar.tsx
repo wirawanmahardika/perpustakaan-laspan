@@ -12,13 +12,10 @@ import {
     Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
 import {
     Sidebar,
     SidebarContent,
-    SidebarFooter,
     SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
@@ -32,8 +29,6 @@ import { index as membersIndex } from '@/routes/members';
 import { index as statsIndex } from '@/routes/stats/index';
 import { create as sertifikatCreate } from '@/routes/users/sertifikat';
 import type { NavItem } from '@/types';
-
-const footerNavItems: NavItem[] = [];
 
 export function AppSidebar() {
     const { auth } = usePage().props;
@@ -124,11 +119,6 @@ export function AppSidebar() {
                 <NavMain label="Layanan Utama" items={coreNavItems} />
                 <NavMain label="Publikasi & Akreditasi" items={sideNavItems} />
             </SidebarContent>
-
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
-                <NavUser />
-            </SidebarFooter>
         </Sidebar>
     );
 }
